@@ -17,7 +17,7 @@
   }
 
   const paint = () => {
-    tip.el.style.transform = `translate3d(${tip.x}px, ${tip.y}px, 0)`
+    tip.el.style.translate = `${tip.x}px ${tip.y}px`
   }
 
   const step = (now) => {

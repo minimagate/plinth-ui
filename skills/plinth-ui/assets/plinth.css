@@ -2355,7 +2355,7 @@
     box-shadow: var(--shadow-overlay);
     pointer-events: none;
     transform-origin: 0 0;
-    will-change: transform;
+    will-change: translate, scale;
     opacity: 0;
     scale: 0.85;
     transition: opacity var(--dur-fast) var(--ease-exit), scale var(--dur-fast) var(--ease-exit), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
