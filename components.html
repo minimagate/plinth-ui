@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="Plinth UI">
+  <meta property="og:description" content="An HTML and CSS kit for agents: one stylesheet, light and dark, no build step.">
+  <meta property="og:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Components · Plinth UI</title>
+  <meta name="description" content="Plinth UI components: every component of an HTML and CSS kit for AI agents, rendered live, one row per component: dialog, menu, buttons, fields, choices, segmented tabs, status, card, table, navigation, feedback, progress and an agent thread. Then a full list linking to one page per component family. Light and dark.">
+  <meta name="description" content="Every Plinth UI component, rendered with plinth.css and plinth.js.">
+  <link rel="stylesheet" href="plinth.css?v=18">
+  <link rel="stylesheet" href="site.css?v=18">
+  <script>
+    const storedTheme = localStorage.getItem("plinth-theme")
+    if (storedTheme === "light" || storedTheme === "dark") document.documentElement.dataset.theme = storedTheme
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("s-motion")
+  </script>
+</head>
+<body class="wide-page">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+      <symbol id="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></symbol>
+      <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="s-topbar" data-intro>
+    <nav class="s-crumbs" aria-label="Site"><a class="s-chip" href="./">Plinth UI</a></nav>
+    <div class="segmented" role="radiogroup" aria-label="Theme">
+      <label class="segment"><input type="radio" name="theme" value="light">Light</label>
+      <label class="segment"><input type="radio" name="theme" value="dark">Dark</label>
+    </div>
+  </div>
+
+  <main class="s-page">
+    <header class="s-hero">
+      <h1 class="s-voice" data-intro>Every <span data-scramble data-scramble-delay="120">component</span>,<br>live on the page</h1>
+      <p class="s-voice s-voice-quiet" data-intro style="--d: 120ms">Rendered with plinth.css and plinth.js.<br>14 family pages with CSS and a playground.</p>
+      <nav class="s-families" aria-label="Families" data-intro style="--d: 240ms">
+        <a class="s-chip" href="components/buttons.html">Buttons</a>
+        <a class="s-chip" href="components/fields.html">Fields</a>
+        <a class="s-chip" href="components/choices.html">Choices</a>
+        <a class="s-chip" href="components/tabs.html">Segmented and tabs</a>
+        <a class="s-chip" href="components/status.html">Status</a>
+        <a class="s-chip" href="components/data.html">Cards and tables</a>
+        <a class="s-chip" href="components/navigation.html">Navigation</a>
+        <a class="s-chip" href="components/overlays.html">Dialogs and menus</a>
+        <a class="s-chip" href="components/feedback.html">Feedback</a>
+        <a class="s-chip" href="components/progress.html">Progress</a>
+        <a class="s-chip" href="components/disclosure.html">Disclosure and code</a>
+        <a class="s-chip" href="components/agent.html">Agent</a>
+        <a class="s-chip" href="components/layout.html">Layout</a>
+        <a class="s-chip" href="components/foundations.html">Foundations</a>
+      </nav>
+    </header>
+
+    <section class="s-shows" aria-label="Showcase">
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Dialog</h2></div>
+          <div class="s-show-about"><p>Native dialog, 16px radius, 20px padding. Esc or a click outside closes it.</p><a class="s-chip" href="components/overlays.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell s-span-2" data-cursor="Static preview">
+          <div class="dialog" role="presentation">
+            <button class="btn btn-icon btn-sm dialog-close" aria-label="Close" tabindex="-1"><svg><use href="#i-x"/></svg></button>
+            <h3 class="dialog-title">Delete file?</h3>
+            <p class="dialog-text">“Q3 roadmap.pdf” will be removed for all 12 members of Atlas. This can’t be undone.</p>
+            <div class="actions">
+              <button class="btn btn-text" tabindex="-1">Cancel</button>
+              <button class="btn btn-danger" tabindex="-1">Delete</button>
+            </div>
+          </div>
+        </div>
+        <div class="s-cell" data-cursor="Opens a native dialog">
+          <button class="btn btn-primary" commandfor="demo-dialog" command="show-modal">Open dialog</button>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Menu</h2></div>
+          <div class="s-show-about"><p>A popover anchored to its trigger: 10px radius, 4px padding, 6px items.</p><a class="s-chip" href="components/overlays.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell" data-cursor="Click Actions">
+          <button class="btn" popovertarget="demo-menu">Actions<svg><use href="#i-down"/></svg></button>
+          <div class="menu" id="demo-menu" popover role="menu" aria-label="File">
+            <div class="menu-label">File</div>
+            <button class="menu-item" role="menuitem"><svg><use href="#i-edit"/></svg><span>Rename</span><span class="kbd">R</span></button>
+            <button class="menu-item" role="menuitem"><svg><use href="#i-copy"/></svg><span>Duplicate</span><span class="kbd">D</span></button>
+            <button class="menu-item" role="menuitem"><svg><use href="#i-share"/></svg><span>Share</span></button>
+            <hr class="menu-separator">
+            <button class="menu-item menu-item-danger" role="menuitem"><svg><use href="#i-trash"/></svg><span>Delete</span></button>
+          </div>
+        </div>
+        <div class="s-cell s-span-2" data-cursor="Hover the items">
+          <div class="menu" role="menu" aria-label="Project">
+            <div class="menu-label">Project</div>
+            <button class="menu-item" role="menuitem"><svg><use href="#i-table"/></svg><span>Open</span><span class="kbd">⏎</span></button>
+            <button class="menu-item" role="menuitem"><svg><use href="#i-link"/></svg><span>Copy link</span><span class="kbd">⌘C</span></button>
+            <button class="menu-item" role="menuitem"><svg><use href="#i-gear"/></svg><span>Settings</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Button</h2></div>
+          <div class="s-show-about"><p>28px tall, 7px radius. Ink fill for the primary action, grey fills for the rest, red for danger.</p><a class="s-chip" href="components/buttons.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell" data-cursor="Primary and secondary">
+          <div class="cluster"><button class="btn">Secondary</button><button class="btn btn-primary">Save</button></div>
+        </div>
+        <div class="s-cell" data-cursor="Ghost, text, danger">
+          <div class="cluster"><button class="btn btn-ghost">Ghost</button><button class="btn btn-text">Cancel</button><button class="btn btn-danger">Delete</button></div>
+        </div>
+        <div class="s-cell" data-cursor="Click Upload">
+          <div class="cluster">
+            <button class="btn btn-sm">Small</button>
+            <button class="btn btn-icon" aria-label="More"><svg><use href="#i-dots"/></svg></button>
+            <button class="btn" data-busy><svg><use href="#i-upload"/></svg>Upload</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Field</h2></div>
+          <div class="s-show-about"><p>28px inputs on a grey fill, no border. Label, hint, error, search and select.</p><a class="s-chip" href="components/fields.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell" data-cursor="Type here">
+          <label class="field s-fit">
+            <span class="field-label">Name</span>
+            <input class="input" placeholder="Atlas redesign">
+            <span class="field-hint">Shown to your team.</span>
+          </label>
+        </div>
+        <div class="s-cell" data-cursor="Search">
+          <div class="input-group s-fit"><svg><use href="#i-search"/></svg><input class="input" placeholder="Search" aria-label="Search"><span class="kbd">⌘K</span></div>
+        </div>
+        <div class="s-cell" data-cursor="Error and select">
+          <div class="stack stack-tight s-fit">
+            <label class="field">
+              <span class="field-label">Email</span>
+              <input class="input" value="amara@atlas" aria-invalid="true">
+              <span class="field-error">Enter a valid email.</span>
+            </label>
+            <select class="input" aria-label="Role"><option>Viewer</option><option>Editor</option><option>Admin</option></select>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Choice</h2></div>
+          <div class="s-show-about"><p>16px checkbox and radio, 34 × 20 switch. Grey when off, ink when on.</p><a class="s-chip" href="components/choices.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell" data-cursor="Toggle">
+          <div class="stack stack-tight">
+            <label class="choice"><input class="check" type="checkbox" checked> Notify me</label>
+            <label class="choice"><input class="check" type="checkbox"> Weekly digest</label>
+          </div>
+        </div>
+        <div class="s-cell" data-cursor="Pick one">
+          <div class="stack stack-tight">
+            <label class="choice"><input class="radio" type="radio" name="state" checked> Draft</label>
+            <label class="choice"><input class="radio" type="radio" name="state"> Published</label>
+          </div>
+        </div>
+        <div class="s-cell" data-cursor="Switch">
+          <div class="stack stack-tight">
+            <label class="choice"><input class="switch" type="checkbox" role="switch" checked> Auto-save</label>
+            <label class="choice"><input class="switch" type="checkbox" role="switch"> Public link</label>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Segmented</h2></div>
+          <div class="s-show-about"><p>A 10px track with 2px padding, so segments use an 8px radius. plinth.js slides the indicator.</p><a class="s-chip" href="components/tabs.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell s-span-2" data-cursor="Switch tabs">
+          <div class="s-tabs s-fit-wide">
+            <div class="segmented" role="tablist" aria-label="Project">
+              <button class="segment" role="tab" aria-selected="true" aria-controls="tab-files">Files <span class="count">24</span></button>
+              <button class="segment" role="tab" aria-selected="false" aria-controls="tab-activity">Activity</button>
+              <button class="segment" role="tab" aria-selected="false" aria-controls="tab-set">Settings</button>
+            </div>
+            <div class="list" id="tab-files" role="tabpanel">
+              <div class="row"><span>Q3 roadmap.pdf</span><span class="badge tone-green">Synced</span></div>
+              <div class="row"><span>Launch video.mp4</span><span class="badge tone-live">Uploading</span></div>
+            </div>
+            <div class="list" id="tab-activity" role="tabpanel" hidden>
+              <div class="row"><span>Lena Novak edited Q3 roadmap</span><span class="num">09:41</span></div>
+              <div class="row"><span>Kenji Tanaka joined Atlas</span><span class="num">09:42</span></div>
+            </div>
+            <div class="list" id="tab-set" role="tabpanel" hidden>
+              <div class="row"><span>Visibility</span><span>Members only</span></div>
+              <div class="row"><span>Owner</span><span>Lena Novak</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-cell" data-cursor="Range">
+          <div class="segmented">
+            <label class="segment"><input type="radio" name="range" checked>Day</label>
+            <label class="segment"><input type="radio" name="range">Week</label>
+            <label class="segment"><input type="radio" name="range">Month</label>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Status</h2></div>
+          <div class="s-show-about"><p>Green, orange and red mark done, waiting and failed, each with a text label.</p><a class="s-chip" href="components/status.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell" data-cursor="Badges">
+          <div class="cluster">
+            <span class="badge tone-green">Done</span>
+            <span class="badge tone-orange">Waiting</span>
+            <span class="badge tone-red">Failed</span>
+            <span class="badge tone-live">Running</span>
+          </div>
+        </div>
+        <div class="s-cell" data-cursor="Tags and keys">
+          <div class="cluster">
+            <span class="tag">pdf</span>
+            <span class="tag tone-green">+12%</span>
+            <span class="tag tone-red">−3%</span>
+            <span class="kbd">⌘K</span>
+          </div>
+        </div>
+        <div class="s-cell" data-cursor="Avatars">
+          <div class="cluster">
+            <span class="avatar-stack"><span class="avatar">AO</span><span class="avatar">LN</span><span class="avatar">KT</span></span>
+            <span class="avatar avatar-sm">JR</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Card</h2></div>
+          <div class="s-show-about"><p>A grey surface with a 44px header row and 12px body padding.</p><a class="s-chip" href="components/data.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell s-span-2" data-cursor="Card">
+          <div class="card s-fit-wide">
+            <div class="card-header"><span class="card-title">Atlas</span><span class="badge tone-green">Active</span></div>
+            <div class="card-body list">
+              <div class="row"><span>Files</span><span class="num">214</span></div>
+              <div class="row"><span>Storage used</span><span class="num">4.2 GB</span></div>
+              <div class="row"><span>Last edit</span><span>2 min ago</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-cell" data-cursor="Stats">
+          <div class="s-stats">
+            <div class="stat"><strong>99.9%</strong><span>Uptime this month</span></div>
+            <div class="stat"><strong>1,284</strong><span>Active members</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Table</h2></div>
+          <div class="s-show-about"><p>Hairlines between rows, a 36px head, numbers right-aligned in tabular figures.</p><a class="s-chip" href="components/data.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell s-span-3" data-cursor="Table">
+          <div class="table-scroll s-fit-wide">
+            <table class="table">
+              <thead><tr><th>Member</th><th>Role</th><th>Status</th><th class="num">Projects</th><th class="num">Storage</th></tr></thead>
+              <tbody>
+                <tr><td>Amara Okafor</td><td>Admin</td><td><span class="badge tone-green">Active</span></td><td class="num">12</td><td class="num">18.4 GB</td></tr>
+                <tr><td>Lena Novak</td><td>Editor</td><td><span class="badge tone-orange">Invited</span></td><td class="num">7</td><td class="num">9.8 GB</td></tr>
+                <tr><td>Kenji Tanaka</td><td>Viewer</td><td><span class="badge tone-red">Suspended</span></td><td class="num">3</td><td class="num">2.1 GB</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Navigation</h2></div>
+          <div class="s-show-about"><p>Sidebar items with <code>aria-current</code> on the active one, and an empty state with one action.</p><a class="s-chip" href="components/navigation.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell" data-cursor="Navigate">
+          <nav class="nav s-fit" aria-label="Demo" data-nav>
+            <a class="nav-item" href="#projects" aria-current="page"><svg><use href="#i-folder"/></svg><span>Projects</span><span class="count">24</span></a>
+            <a class="nav-item" href="#files"><svg><use href="#i-file"/></svg><span>Files</span><span class="count">8</span></a>
+            <a class="nav-item" href="#settings"><svg><use href="#i-gear"/></svg><span>Settings</span></a>
+          </nav>
+        </div>
+        <div class="s-cell s-span-2" data-cursor="Empty state">
+          <div class="empty">
+            <strong>No files yet</strong>
+            <p>Files uploaded to Atlas appear here.</p>
+            <button class="btn btn-sm btn-primary">Upload file</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Feedback</h2></div>
+          <div class="s-show-about"><p>Tooltips after 400ms, a toast with one action, inline alerts tinted by status.</p><a class="s-chip" href="components/feedback.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell" data-cursor="Hover a button">
+          <div class="cluster">
+            <button class="btn" data-tip="Members only">Visibility</button>
+            <button class="btn btn-icon" aria-label="Copy" data-tip="Copy link"><svg><use href="#i-copy"/></svg></button>
+          </div>
+        </div>
+        <div class="s-cell" data-cursor="Click Save">
+          <button class="btn btn-primary" data-toast="Changes saved">Save</button>
+        </div>
+        <div class="s-cell" data-cursor="Alerts">
+          <div class="stack stack-tight s-fit">
+            <div class="alert tone-orange" role="status"><svg><use href="#i-warn"/></svg><div>Storage at 80%.</div></div>
+            <div class="alert tone-green" role="status"><svg><use href="#i-check"/></svg><div>Export finished.</div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Progress</h2></div>
+          <div class="s-show-about"><p>A bar for known progress, a spinner for unknown duration, skeletons while content loads.</p><a class="s-chip" href="components/progress.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell" data-cursor="Progress">
+          <div class="stack stack-tight s-fit">
+            <div class="row"><span>Uploading files</span><span class="num" id="fill-out">36%</span></div>
+            <progress class="progress" value="36" max="100" data-fill="fill-out" aria-label="Upload"></progress>
+            <progress class="progress" max="100" aria-label="Loading"></progress>
+          </div>
+        </div>
+        <div class="s-cell" data-cursor="Spinner">
+          <div class="cluster"><span class="spinner"></span><span class="meta">Loading</span></div>
+        </div>
+        <div class="s-cell" data-cursor="Skeleton">
+          <div class="stack stack-tight s-fit">
+            <span class="skeleton" style="width: 72%"></span>
+            <span class="skeleton" style="width: 100%"></span>
+            <span class="skeleton" style="width: 48%"></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Agent</h2></div>
+          <div class="s-show-about"><p>A message thread with tool steps, and a 12px-radius composer with the send button inside.</p><a class="s-chip" href="components/agent.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell s-span-3" data-cursor="Ask something">
+          <div class="s-chat">
+            <div class="thread" id="demo-thread" data-lenis-prevent>
+              <div class="msg msg-user">Which files in Atlas changed this week?</div>
+              <div class="msg">
+                <div class="step step-done">Searched <code>files</code></div>
+                <details class="disclosure">
+                  <summary>Called <code>list_changes</code></summary>
+                  <pre class="code">list_changes(<span class="s">"atlas"</span>, since=<span class="s">"2026-12-14"</span>)</pre>
+                </details>
+                <p>Three files changed: Q3 roadmap, Brand guidelines and Launch plan. Lena Novak made 9 of the 14 edits.</p>
+                <div class="msg-meta">4.2s · 2 tools</div>
+              </div>
+            </div>
+            <form class="composer" data-chat="demo-thread">
+              <textarea placeholder="Ask the agent…" aria-label="Message" rows="1"></textarea>
+              <div class="composer-tools"><button class="btn btn-icon btn-sm" type="button" aria-label="Attach"><svg><use href="#i-clip"/></svg></button><button class="btn btn-icon btn-sm" type="button" aria-label="Voice"><svg><use href="#i-mic"/></svg></button></div>
+              <button class="btn btn-icon btn-sm btn-primary" aria-label="Send"><svg><use href="#i-up"/></svg></button>
+            </form>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="s-index" aria-labelledby="all" data-reveal>
+      <h2 class="s-voice" id="all">All components</h2>
+      <ul>
+        <li><a href="components/buttons.html"><strong>Button</strong><span>Primary, secondary, ghost, danger, text, small and icon.</span><small>.btn</small></a></li>
+        <li><a href="components/fields.html"><strong>Field</strong><span>Label, 28px filled input, hint and error.</span><small>.field .input</small></a></li>
+        <li><a href="components/fields.html"><strong>Select</strong><span>Native select on the same 28px field.</span><small>select.input</small></a></li>
+        <li><a href="components/fields.html"><strong>Search</strong><span>Input with an icon and a shortcut key.</span><small>.input-group</small></a></li>
+        <li><a href="components/choices.html"><strong>Checkbox and radio</strong><span>16px, grey fill, ink when on.</span><small>.check .radio</small></a></li>
+        <li><a href="components/choices.html"><strong>Switch</strong><span>34 by 20, ink when on.</span><small>.switch</small></a></li>
+        <li><a href="components/tabs.html"><strong>Segmented</strong><span>Tabs and filters on a 2px track.</span><small>.segmented</small></a></li>
+        <li><a href="components/status.html"><strong>Badge</strong><span>A dot and a word for status.</span><small>.badge</small></a></li>
+        <li><a href="components/status.html"><strong>Tag</strong><span>Small labels and deltas.</span><small>.tag</small></a></li>
+        <li><a href="components/status.html"><strong>Key</strong><span>Keyboard shortcuts.</span><small>.kbd</small></a></li>
+        <li><a href="components/status.html"><strong>Avatar</strong><span>Initials or a photo, stackable.</span><small>.avatar</small></a></li>
+        <li><a href="components/data.html"><strong>Card</strong><span>Grouped surface with header and rows.</span><small>.card</small></a></li>
+        <li><a href="components/data.html"><strong>Stat</strong><span>A figure and what it counts.</span><small>.stat</small></a></li>
+        <li><a href="components/data.html"><strong>Table</strong><span>Hairline rows, numbers in tabular figures.</span><small>.table</small></a></li>
+        <li><a href="components/navigation.html"><strong>Navigation</strong><span>Sidebar list with a current item.</span><small>.nav</small></a></li>
+        <li><a href="components/overlays.html"><strong>Dialog</strong><span>Native dialog, 16px radius.</span><small>.dialog</small></a></li>
+        <li><a href="components/overlays.html"><strong>Menu</strong><span>Popover with 6px items.</span><small>.menu</small></a></li>
+        <li><a href="components/feedback.html"><strong>Tooltip</strong><span>Short hint on hover.</span><small>[data-tip]</small></a></li>
+        <li><a href="components/feedback.html"><strong>Toast</strong><span>Bottom message with one action.</span><small>.toast</small></a></li>
+        <li><a href="components/feedback.html"><strong>Alert</strong><span>Tinted line with an icon.</span><small>.alert</small></a></li>
+        <li><a href="components/progress.html"><strong>Progress</strong><span>Bar, spinner and skeleton.</span><small>.progress</small></a></li>
+        <li><a href="components/progress.html"><strong>Empty</strong><span>What is missing and one action.</span><small>.empty</small></a></li>
+        <li><a href="components/disclosure.html"><strong>Disclosure</strong><span>Native details with a rotating chevron.</span><small>.disclosure</small></a></li>
+        <li><a href="components/disclosure.html"><strong>Code</strong><span>Inline and block code in the system font.</span><small>.code</small></a></li>
+        <li><a href="components/agent.html"><strong>Composer</strong><span>Textarea with a send button inside.</span><small>.composer</small></a></li>
+        <li><a href="components/agent.html"><strong>Thread</strong><span>Messages, tool steps and replies.</span><small>.thread</small></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="s-foot">
+    <p class="s-foot-note"><a href="./">Plinth UI</a><a href="skills.html">Skills</a><a href="plinth.css">plinth.css</a><a href="AGENTS.md">AGENTS.md</a></p>
+  </footer>
+
+  <div class="toast-region" role="status" aria-live="polite"></div>
+
+  <dialog class="dialog" id="demo-dialog" closedby="any" aria-labelledby="dd-title">
+    <button class="btn btn-icon btn-sm dialog-close" commandfor="demo-dialog" command="close" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    <h2 class="dialog-title" id="dd-title">Native dialog</h2>
+    <p class="dialog-text">A native dialog with a scrim. Esc or a click outside closes it.</p>
+    <div class="actions">
+      <button class="btn btn-text" commandfor="demo-dialog" command="close">Cancel</button>
+      <button class="btn btn-primary" commandfor="demo-dialog" command="close" autofocus>Close</button>
+    </div>
+  </dialog>
+
+  <script src="vendor/lenis.min.js"></script>
+  <script src="plinth.js?v=18"></script>
+  <script src="site.js?v=18"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="Plinth UI">
+  <meta property="og:description" content="An HTML and CSS kit for agents: one stylesheet, light and dark, no build step.">
+  <meta property="og:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Skills · Plinth UI</title>
+  <meta name="description" content="Plinth UI skills: three downloadable agent skills for building with the Plinth UI kit. plinth-ui builds screens, plinth-orchestrate leads a multi-agent build, plinth-review audits a page against the rules. One zip download and a short install note.">
+  <meta name="description" content="Three agent skills for Plinth UI, in one download.">
+  <link rel="stylesheet" href="plinth.css?v=18">
+  <link rel="stylesheet" href="site.css?v=18">
+  <script>
+    const storedTheme = localStorage.getItem("plinth-theme")
+    if (storedTheme === "light" || storedTheme === "dark") document.documentElement.dataset.theme = storedTheme
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("s-motion")
+  </script>
+</head>
+<body>
+  <div class="s-topbar" data-intro>
+    <nav class="s-crumbs" aria-label="Site"><a class="s-chip" href="./">Plinth UI</a><a class="s-chip" href="components.html">Components</a></nav>
+    <div class="segmented" role="radiogroup" aria-label="Theme">
+      <label class="segment"><input type="radio" name="theme" value="light">Light</label>
+      <label class="segment"><input type="radio" name="theme" value="dark">Dark</label>
+    </div>
+  </div>
+
+  <main class="s-page">
+    <header class="s-hero">
+      <h1 class="s-voice" data-intro>Three agent <span data-scramble data-scramble-delay="100">skills</span><br>for building with Plinth</h1>
+      <p class="s-voice s-voice-quiet" data-intro style="--d: 120ms">Build, orchestrate, review.<br>One zip, Agent Skills format.</p>
+      <div class="s-download" data-intro style="--d: 240ms">
+        <a class="btn btn-primary" href="skills/plinth-skills.zip" download data-cursor="60 KB zip">Download plinth-skills.zip</a>
+        <span>plinth-ui bundles plinth.css, plinth.js, 68 icons and the rules.</span>
+      </div>
+    </header>
+
+    <section class="s-skills" aria-label="Skills" data-reveal>
+      <a class="s-skill" href="skills/plinth-ui/SKILL.md" data-cursor="Read SKILL.md">
+        <span class="s-skill-no">01</span>
+        <h2 class="s-skill-name">plinth-ui</h2>
+        <p>Builds or restyles any page, app screen, dashboard, form or agent chat with Plinth. Copies the kit into the project and applies the rules: no borders, nested radius = outer − inset, 12–14px text, colour for status only.</p>
+      </a>
+      <a class="s-skill" href="skills/plinth-orchestrate/SKILL.md" data-cursor="Read SKILL.md">
+        <span class="s-skill-no">02</span>
+        <h2 class="s-skill-name">plinth-orchestrate</h2>
+        <p>Leads a multi-agent build. Splits pages and components across subagents, writes their briefs, assigns file ownership, then reviews and verifies their work in a browser.</p>
+      </a>
+      <a class="s-skill" href="skills/plinth-review/SKILL.md" data-cursor="Read SKILL.md">
+        <span class="s-skill-no">03</span>
+        <h2 class="s-skill-name">plinth-review</h2>
+        <p>Audits a page, component or diff against the 12 rules with grep checks and light, dark and 390px screenshots. Reports each violation with its fix. Read-only unless asked to repair.</p>
+      </a>
+    </section>
+
+    <section class="s-block" data-reveal>
+      <header class="s-block-head">
+        <h2 class="s-voice">Install</h2>
+        <p class="s-voice s-voice-quiet">Unzip into the folder<br>your harness loads skills from.</p>
+      </header>
+      <div class="code-block s-code">
+        <div class="code-header"><span>Terminal</span></div>
+        <pre class="code"><span class="c"># Claude Code</span>
+unzip plinth-skills.zip -d ~/.claude/skills
+
+<span class="c"># Harnesses that read the shared folder</span>
+unzip plinth-skills.zip -d ~/.agents/skills
+
+<span class="c"># One project only</span>
+unzip plinth-skills.zip -d .claude/skills</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="s-foot">
+    <p class="s-foot-note"><a href="./">Plinth UI</a><a href="components.html">Components</a><a href="plinth.css">plinth.css</a><a href="AGENTS.md">AGENTS.md</a></p>
+  </footer>
+
+  <script src="vendor/lenis.min.js"></script>
+  <script src="plinth.js?v=18"></script>
+  <script src="site.js?v=18"></script>
+</body>
+</html>

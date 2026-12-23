@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Plinth UI cover</title>
+<link rel="stylesheet" href="../../plinth.css">
+<style>
+@font-face { font-family: "Geist"; src: url("../fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+html, body { margin: 0; background: #f7f7f7; }
+.cover { width: 1280px; height: 640px; display: grid; grid-template-columns: 520px 1fr; overflow: hidden; font-family: "Geist", sans-serif; }
+.copy { padding: 88px 0 72px 80px; display: flex; flex-direction: column; justify-content: space-between; }
+.copy h1 { margin: 0; font-size: 40px; line-height: 1.2; font-weight: 400; letter-spacing: -0.03em; color: #171717; }
+.copy h1 span { color: #bdbdbd; }
+.copy p { margin: 0; font-size: 16px; letter-spacing: -0.01em; color: #6b6b6b; }
+.stage { position: relative; background: #f1f1f1; margin: 24px 24px 24px 0; border-radius: 4px; }
+.stage .dialog { position: absolute; left: 64px; top: 72px; width: 400px; margin: 0; }
+.stage .menu { position: absolute; left: 380px; top: 300px; width: 190px; display: flex; flex-direction: column; }
+.stage .bar { position: absolute; left: 64px; bottom: 72px; display: flex; gap: 8px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="copy">
+    <h1>Plinth UI<br><span>An HTML and CSS kit<br>for agents.</span></h1>
+    <p>plinth.css · plinth.js · AGENTS.md · skills</p>
+  </div>
+  <div class="stage">
+    <div class="dialog">
+      <h2 class="dialog-title">Delete file?</h2>
+      <p class="dialog-text">“Q3 roadmap.pdf” will be removed for all 12 members of Atlas.</p>
+      <div class="actions"><button class="btn btn-text">Cancel</button><button class="btn btn-danger">Delete</button></div>
+    </div>
+    <div class="menu" role="menu">
+      <div class="menu-label">Project</div>
+      <button class="menu-item"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></svg><span>Copy link</span><span class="kbd">⌘C</span></button>
+      <button class="menu-item"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></button>
+      <hr class="menu-separator">
+      <button class="menu-item menu-item-danger"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Delete</span></button>
+    </div>
+    <div class="bar">
+      <div class="segmented"><button class="segment" aria-selected="true" role="tab">Day</button><button class="segment" role="tab" aria-selected="false">Week</button><button class="segment" role="tab" aria-selected="false">Month</button></div>
+      <span class="badge tone-green">Synced</span>
+      <input class="switch" type="checkbox" role="switch" checked aria-label="Auto-save">
+      <button class="btn btn-primary">Save</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
