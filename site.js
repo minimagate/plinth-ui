@@ -211,3 +211,8 @@ if (mark) {
   mark.addEventListener("pointerleave", reset)
   addEventListener("resize", reset)
 }
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]')
+  if (link && link.closest(".s-stage, .s-bench-stage, .s-shows")) event.preventDefault()
+})

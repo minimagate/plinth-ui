@@ -8,11 +8,11 @@
 
 :root {
   --site-font: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --paper: light-dark(#f7f7f7, #111111);
+  --paper: light-dark(#f7f7f7, #0a0a0a);
   --site-ink: light-dark(#171717, #ededed);
   --site-muted: light-dark(#bdbdbd, #555555);
   --site-text: light-dark(#6b6b6b, #9a9a9a);
-  --site-surface: light-dark(#ffffff, #1a1a1a);
+  --site-surface: light-dark(#ffffff, #111111);
   --site-soft: light-dark(#f1f1f1, #161616);
   --site-hover: light-dark(#dedede, #262626);
   --site-media: light-dark(#d9d9d9, #2a2a2a);
@@ -232,7 +232,7 @@ body {
   gap: var(--space-5);
   min-width: 0;
   min-height: 272px;
-  padding: 32px 24px;
+  padding: 44px 24px 32px;
   border-radius: var(--site-radius);
   background: var(--site-surface);
 }
@@ -398,8 +398,6 @@ body {
 }
 
 .s-example {
-  cursor: pointer;
-
   &[style*="--fill"] {
     grid-column: span var(--fill);
   }
@@ -416,17 +414,33 @@ body {
   color: var(--site-text);
 }
 
+.s-try {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+
+  .s-example:is(:hover, :focus-within) > & {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    opacity: 1;
+  }
+}
+
 .s-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: min(100%, 360px);
 
-  & > * {
+  & > :not(dialog, [popover]) {
     max-width: 100%;
   }
 
-  & > :is(.field, .stack, .list, .card, .accordion, .disclosure, .code-block, .composer, .thread, .table-scroll, .progress, .popover, .alert) {
+  & > :is(.field, .stack, .list, .nav, .card, .accordion, .disclosure, .code-block, .composer, .thread, .table-scroll, .progress, .popover, .alert) {
     width: 100%;
   }
 }

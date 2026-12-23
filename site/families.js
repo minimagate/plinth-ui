@@ -412,13 +412,13 @@ window.FAMILIES = [
   {
     slug: "overlays",
     name: "Dialogs and menus",
-    lede: "Native dialog and popover.\nShadow instead of border.",
+    lede: "Native dialog and popover.\nA 3px frame and a soft shadow.",
     layers: ["components.overlay"],
     leads: ["Dialog", "Menu"],
     guide: {
-      sizes: [["Dialog", "radius 16, padding 20, max 440, large 640"], ["Sheet", "400 wide, radius 16, padding 20"], ["Popover", "radius 12, padding 12, max 320"], ["Menu", "radius 10, padding 4, min 170"], ["Menu item", "radius 6, 4 × 8 padding, 14 at 400"]],
+      sizes: [["Frame", "3px band, a hairline each side; outer radius + 3"], ["Dialog", "radius 16, padding 20, max 440, large 640"], ["Sheet", "400 wide, radius 16, padding 20"], ["Popover", "radius 12, padding 12, max 320"], ["Menu", "radius 10, padding 4, min 170"], ["Menu item", "radius 6, 4 × 8 padding, 14 at 400"]],
       do: ["Use native `<dialog>` and `popover`.", "Title, one line of text, then actions on the right.", "Close on Esc and on a click outside (`closedby=\"any\"`).", "Anchor menus to their trigger; `plinth.js` flips them when short of room."],
-      dont: ["No borders around overlays; use `--shadow-overlay`.", "No dialog for something a menu or popover can do.", "No more than one primary action in a dialog."],
+      dont: ["No other border on overlays; the kit's frame is the only one.", "No dialog for something a menu or popover can do.", "No more than one primary action in a dialog."],
       rules: [1, 4, 6, 10, 11],
     },
     examples: [
@@ -749,13 +749,13 @@ window.FAMILIES = [
       },
       {
         label: "Surfaces",
-        html: `<div class="cluster">
-  <span class="avatar avatar-lg" style="background: var(--bg)" title="--bg"></span>
-  <span class="avatar avatar-lg" style="background: var(--bg-2)" title="--bg-2"></span>
-  <span class="avatar avatar-lg" style="background: var(--fill-1)" title="--fill-1"></span>
-  <span class="avatar avatar-lg" style="background: var(--fill-2)" title="--fill-2"></span>
-  <span class="avatar avatar-lg" style="background: var(--fill-3)" title="--fill-3"></span>
-  <span class="avatar avatar-lg" style="background: var(--primary)" title="--primary"></span>
+        html: `<div class="list">
+  <div class="row"><span class="cluster"><span class="avatar avatar-sm" style="background: var(--bg)"></span><span>--bg</span></span><span class="caption">page</span></div>
+  <div class="row"><span class="cluster"><span class="avatar avatar-sm" style="background: var(--bg-2)"></span><span>--bg-2</span></span><span class="caption">grouped</span></div>
+  <div class="row"><span class="cluster"><span class="avatar avatar-sm" style="background: var(--fill-1)"></span><span>--fill-1</span></span><span class="caption">input</span></div>
+  <div class="row"><span class="cluster"><span class="avatar avatar-sm" style="background: var(--fill-2)"></span><span>--fill-2</span></span><span class="caption">hover</span></div>
+  <div class="row"><span class="cluster"><span class="avatar avatar-sm" style="background: var(--fill-3)"></span><span>--fill-3</span></span><span class="caption">pressed</span></div>
+  <div class="row"><span class="cluster"><span class="avatar avatar-sm" style="background: var(--primary)"></span><span>--primary</span></span><span class="caption">primary</span></div>
 </div>`,
       },
       {

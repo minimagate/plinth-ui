@@ -248,10 +248,9 @@
   family.examples.forEach((example, n) => {
     const cell = document.createElement("div")
     cell.className = `s-cell s-example${example.wide ? " s-span-2" : ""}`
-    cell.innerHTML = `<span class="s-cell-label">${escape(example.label)}</span><div class="s-stage">${example.html}</div>`
+    cell.innerHTML = `<span class="s-cell-label">${escape(example.label)}</span><button class="btn btn-sm btn-ghost s-try" type="button">Try it</button><div class="s-stage">${example.html}</div>`
     cell.querySelectorAll("[data-indeterminate]").forEach((input) => (input.indeterminate = true))
-    cell.addEventListener("click", (event) => {
-      if (event.target.closest("button, a, input, select, textarea, summary, label, [role=tab]")) return
+    cell.querySelector(".s-try").addEventListener("click", () => {
       load(n)
       play.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" })
     })
