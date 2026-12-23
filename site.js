@@ -1,11 +1,6 @@
 const root = document.documentElement
 const still = matchMedia("(prefers-reduced-motion: reduce)")
 
-let lenis = null
-if (!still.matches && window.Lenis) {
-  lenis = new Lenis({ autoRaf: true, duration: 1.15, anchors: { duration: 1.15 }, allowNestedScroll: true, stopInertiaOnNavigate: true })
-}
-
 const letters = "abcdefghijklmnopqrstuvwxyz"
 for (const word of document.querySelectorAll("[data-scramble]")) {
   const text = word.textContent
@@ -88,14 +83,6 @@ for (const input of themeInputs) {
     }
     if (document.startViewTransition && !still.matches) document.startViewTransition(apply)
     else apply()
-  })
-}
-
-for (const dialog of document.querySelectorAll("dialog")) {
-  dialog.addEventListener("toggle", () => {
-    if (!lenis) return
-    if (dialog.open) lenis.stop()
-    else lenis.start()
   })
 }
 

@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
-const v = process.argv[2] || "18"
+const v = process.argv[2] || "19"
 const icons = {
   x: "x", down: "chevron-down", right: "chevron-right", left: "chevron-left", edit: "pencil", copy: "copy", bolt: "zap",
   trash: "trash-2", table: "table", gear: "settings", dots: "ellipsis", play: "play", search: "search", warn: "triangle-alert",
@@ -66,8 +66,6 @@ for (const f of window.FAMILIES) {
   <footer class="s-foot">
     <p class="s-foot-note"><a href="../index.html">Plinth UI</a><a href="../components.html">Components</a><a href="../skills.html">Skills</a><a href="../plinth.css">plinth.css</a><a href="../AGENTS.md">AGENTS.md</a></p>
   </footer>
-
-  <script src="../vendor/lenis.min.js"></script>
   <script src="../plinth.js?v=${v}"></script>
   <script src="../site/families.js?v=${v}"></script>
   <script src="../site/family.js?v=${v}"></script>

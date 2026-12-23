@@ -58,7 +58,6 @@
     head.append(name, copyButton(() => text))
     const pre = document.createElement("pre")
     pre.className = "code"
-    pre.setAttribute("data-lenis-prevent", "")
     pre.innerHTML = tint(text)
     block.append(head, pre)
     if (foldable) {
@@ -309,7 +308,6 @@
   editor.spellcheck = false
   editor.setAttribute("autocapitalize", "off")
   editor.setAttribute("aria-label", "HTML")
-  editor.setAttribute("data-lenis-prevent", "")
   editorHead.append(copyButton(() => editor.value))
   editorWrap.append(editorHead, editor)
   bench.append(tools, stage, editorWrap)
