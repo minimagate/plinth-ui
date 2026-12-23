@@ -9,7 +9,6 @@
 | Focus | `--focus` `--ring` | focus outline; soft focus ring around fields |
 | Primary | `--primary` `--primary-hover` `--on-primary` | ink fill: primary button, checked boxes and switches, slider fill |
 | Status | `--green` `--orange` `--red`, each with `-text` and `-soft`; `--red-fill` `--red-fill-hover` `--on-color` | dots, readable text, tinted surface; the danger button |
-| Frame | `--frame` `--frame-line` `--frame-width` `--shadow-framed` | the 3px band, its hairlines and the shadow of dialogs, sheets, menus and popovers |
 | Shadows | `--shadow-overlay` `--shadow-soft` `--shadow-raised` `--shadow-composer` `--shadow-composer-focus` `--shadow-thumb` | floating layers; low lift; selected segment; composer; switch and slider thumbs |
 | Radius | `--radius-well` 4 · `--radius-key` 5 · `--radius-ctl` 7 · `--radius-card` 10 · `--radius-composer` 12 · `--radius-frame` 16 · `--radius-pill` | tags and checkboxes · keys · controls · cards, menus, tracks · composer, popover · dialogs, sheets |
 | Space | `--space-1` 2 · `-2` 4 · `-3` 6 · `-4` 8 · `-5` 12 · `-6` 16 · `-7` 20 · `-8` 24 · `-9` 28 · `-10` 40 · `-11` 64 · `-12` 96 | |

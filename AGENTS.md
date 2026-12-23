@@ -12,7 +12,7 @@ Everything lives in `@layer plinth.*`, one sub-layer per family (`plinth.compone
 
 ## Rules
 
-1. **No border strokes. Ever.** No `border`, no 1px ring, no outline around cards, inputs, menus, dialogs, tables, tabs or buttons. Separate with surface contrast (`--bg` → `--bg-2` → `--fill-*`), space, and the shadow tokens (`--shadow-overlay`, `--shadow-soft`, `--shadow-raised`, `--shadow-composer`). The only lines allowed are hairline separators (`--line`) between rows of a list, a table, an accordion, a section header and a menu, and the overlay frame: dialogs, sheets, menus and popovers wear a `--frame-width` (3px) band of `--frame` with a `--frame-line` hairline on each side (`--shadow-framed`), set by the kit; their outer radius is their radius plus 3, so what sits inside keeps the usual nested radii. Focus rings stay: they are accessibility, not decoration.
+1. **No border strokes. Ever.** No `border`, no 1px ring, no outline around cards, inputs, menus, dialogs, tables, tabs or buttons. Separate with surface contrast (`--bg` → `--bg-2` → `--fill-*`), space, and the shadow tokens (`--shadow-overlay`, `--shadow-soft`, `--shadow-raised`, `--shadow-composer`). The only lines allowed are hairline separators (`--line`) between rows of a list, a table, an accordion, a section header and a menu. Focus rings stay: they are accessibility, not decoration.
 2. **Tokens only.** Colours, sizes, radii, spacing and motion come from the variables below. Never hard-code a hex, a pixel radius, a font size or a duration.
 3. **Small type, fixed spacing.** Controls are 28px (small 24px). Text is 12–14px; 22 and 28 are for one heading and one title. Gaps are 4, 6, 8 or 12px inside components; 16–28px between groups; 40px between sections. Nothing oversized, no empty cards.
 4. **Nested radius = outer radius − inset.** When a surface sits inside another with an even inset, its radius is the outer radius minus the inset: menu 10 with 4px padding → 6px items; segmented track 10 with 2px padding → 8px segments; field 7 with a key inset 4px → 3px key; field 7 with a button inset 2px → 5px button; code block 10 with a 4px inset → 6px copy button. If the inset is as large as the outer radius, the inner element keeps its own radius.
@@ -36,7 +36,6 @@ Everything lives in `@layer plinth.*`, one sub-layer per family (`plinth.compone
 | Focus | `--focus` `--ring` | focus outline; soft focus ring around fields |
 | Primary | `--primary` `--primary-hover` `--on-primary` | ink fill: primary button, checked boxes and switches, slider fill |
 | Status | `--green` `--orange` `--red`, each with `-text` and `-soft`; `--red-fill` `--red-fill-hover` `--on-color` | dots, readable text, tinted surface; the danger button |
-| Frame | `--frame` `--frame-line` `--frame-width` `--shadow-framed` | the 3px band, its hairlines and the shadow of dialogs, sheets, menus and popovers |
 | Shadows | `--shadow-overlay` `--shadow-soft` `--shadow-raised` `--shadow-composer` `--shadow-composer-focus` `--shadow-thumb` | floating layers; low lift; selected segment; composer; switch and slider thumbs |
 | Radius | `--radius-well` 4 · `--radius-key` 5 · `--radius-ctl` 7 · `--radius-card` 10 · `--radius-composer` 12 · `--radius-frame` 16 · `--radius-pill` | tags and checkboxes · keys · controls · cards, menus, tracks · composer, popover · dialogs, sheets |
 | Space | `--space-1` 2 · `-2` 4 · `-3` 6 · `-4` 8 · `-5` 12 · `-6` 16 · `-7` 20 · `-8` 24 · `-9` 28 · `-10` 40 · `-11` 64 · `-12` 96 | |
@@ -73,9 +72,9 @@ Spacing comes from the 12-step `--space-*` scale. Each surface has a fixed paddi
 | Section | 40 between sections | `.section + .section` |
 | Section header | 40 tall row, hairline below, 4 below it | `.section-header` |
 | Card | 12 (`.card-body`), 44 header row with 12 sides | |
-| Dialog / sheet | 20 | radius 16 inside a 3px frame; 16 to the close button; 16 before body; 20 before actions |
-| Popover | 12 | radius 12 inside a 3px frame |
-| Menu | 4 | radius 10 inside a 3px frame; items 4 × 8, radius 6 |
+| Dialog / sheet | 20 | 16 to the close button; 16 before body; 20 before actions |
+| Popover | 12 | radius 12 |
+| Menu | 4 | items 4 × 8, radius 6 |
 | List row | 40 tall (`.list-item`), key/value row 32 (`.row`), settings row 56 (`.setting`) | |
 | Table | head 36 tall, cells 10 vertical, 6 between columns | |
 | Sidebar | 8 | 272 wide, gap 16 between nav groups |

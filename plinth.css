@@ -95,13 +95,6 @@
     --w-sidebar: 272px;
     --w-menu: 170px;
 
-    --frame: light-dark(#fafafa, #252525);
-    --frame-line: light-dark(#eeeeee, #2b2b2b);
-    --frame-width: 3px;
-    --shadow-framed:
-      inset 0 0 0 1px var(--frame-line),
-      0 0 0 1px var(--frame-line),
-      var(--shadow-overlay);
     --shadow-overlay:
       0 1px 2px light-dark(rgb(0 0 0 / 0.03), rgb(0 0 0 / 0.2)),
       0 6px 16px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.22)),
@@ -1978,12 +1971,11 @@
     max-width: 440px;
     margin: auto;
     padding: var(--space-7);
-    border: var(--frame-width) solid var(--frame);
-    border-radius: calc(var(--radius-frame) + var(--frame-width));
+    border: 0;
+    border-radius: var(--radius-frame);
     background: var(--overlay);
     color: var(--ink);
-    background-clip: padding-box;
-    box-shadow: var(--shadow-framed);
+    box-shadow: var(--shadow-overlay);
 
     &:not(dialog) {
       position: relative;
@@ -2087,12 +2079,11 @@
     margin: 0;
     padding: var(--space-7);
     overflow: auto;
-    border: var(--frame-width) solid var(--frame);
-    border-radius: calc(var(--radius-frame) + var(--frame-width));
+    border: 0;
+    border-radius: var(--radius-frame);
     background: var(--overlay);
     color: var(--ink);
-    background-clip: padding-box;
-    box-shadow: var(--shadow-framed);
+    box-shadow: var(--shadow-overlay);
 
     &:where(dialog) {
       opacity: 1;
@@ -2185,8 +2176,8 @@
     width: max-content;
     max-width: min(320px, calc(100vw - 16px));
     padding: var(--space-5);
-    border: var(--frame-width) solid var(--frame);
-    border-radius: calc(var(--radius-composer) + var(--frame-width));
+    border: 0;
+    border-radius: var(--radius-composer);
     background: var(--overlay);
     color: var(--ink);
     font-size: var(--text-meta);
@@ -2213,8 +2204,8 @@
     --menu-pad: var(--space-2);
     min-width: var(--w-menu);
     padding: var(--menu-pad);
-    border: var(--frame-width) solid var(--frame);
-    border-radius: calc(var(--radius-card) + var(--frame-width));
+    border: 0;
+    border-radius: var(--radius-card);
     background: var(--overlay);
     color: var(--ink);
     box-shadow: var(--shadow-overlay);

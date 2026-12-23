@@ -8,9 +8,9 @@ Spacing comes from the 12-step `--space-*` scale. Each surface has a fixed paddi
 | Section | 40 between sections | `.section + .section` |
 | Section header | 40 tall row, hairline below, 4 below it | `.section-header` |
 | Card | 12 (`.card-body`), 44 header row with 12 sides | |
-| Dialog / sheet | 20 | radius 16 inside a 3px frame; 16 to the close button; 16 before body; 20 before actions |
-| Popover | 12 | radius 12 inside a 3px frame |
-| Menu | 4 | radius 10 inside a 3px frame; items 4 × 8, radius 6 |
+| Dialog / sheet | 20 | 16 to the close button; 16 before body; 20 before actions |
+| Popover | 12 | radius 12 |
+| Menu | 4 | items 4 × 8, radius 6 |
 | List row | 40 tall (`.list-item`), key/value row 32 (`.row`), settings row 56 (`.setting`) | |
 | Table | head 36 tall, cells 10 vertical, 6 between columns | |
 | Sidebar | 8 | 272 wide, gap 16 between nav groups |

@@ -18,7 +18,7 @@ Read-only by default: report, do not edit, unless asked to fix.
 
 | Rule | Look for | Fix |
 |---|---|---|
-| No border strokes | `border:` / `border-*:` not `0` or `none`; `outline` used as decoration; `box-shadow: 0 0 0 1px` rings, outside the kit's overlay frame (`--frame`, `--shadow-framed`) | surface contrast (`--bg-2`, `--fill-1`), space, or a Plinth shadow; hairline `--line` only between rows |
+| No border strokes | `border:` / `border-*:` not `0` or `none`; `outline` used as decoration; `box-shadow: 0 0 0 1px` rings | surface contrast (`--bg-2`, `--fill-1`), space, or a Plinth shadow; hairline `--line` only between rows |
 | Nested radius | inner `border-radius` not equal to outer radius − inset | `calc(var(--radius-card) - <inset>)` |
 | Not pill-shaped | `999px` / `--radius-pill` on anything but switch, badge, toast, progress, slider | `--radius-ctl` (7px) |
 | Tokens only | raw hex/rgb, px font sizes, px radii, raw durations or easings | the matching `--*` token |
