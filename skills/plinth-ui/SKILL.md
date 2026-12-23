@@ -22,13 +22,13 @@ Plinth sits in `@layer plinth.*`, so your unlayered CSS wins. Use its tokens (`v
 
 ## Non-negotiable rules
 
-- **No border strokes.** Separate with surface (`--bg`, `--bg-2`, `--fill-*`), space and the `--shadow-*` tokens. Hairlines (`--line`) only between rows, in tables, accordions, section headers and menus. Focus rings stay.
+- **No border strokes.** Separate with surface (`--bg`, `--bg-2`, `--fill-*`), and space; `--shadow-overlay` only on floating layers, never inside a component. Hairlines (`--line`) only between rows, in tables, accordions, section headers and menus. Focus rings stay.
 - **Nested radius = outer − inset.** Menu 10 with 4px padding → 6px items; segmented 10 with 2px padding → 8px segments; field 7 with a 4px key inset → 3px key.
 - **Not pill-shaped.** Controls are 7px. Only switch, badge, toast, progress and slider track are pills.
 - **Small type.** 12–14px for everything except one title (28) and dialog headings (22). Weights 400, 450, 500 only.
 - **Neutral; colour means status.** Green, orange, red only for done, waiting, failed or danger, always with a word (`.badge.tone-green`). One ink primary button per view.
 - **System font only.** No monospace, no web fonts.
-- **Motion from tokens only** (`--dur-*`, `--ease`, `--ease-spring`, `--ease-exit`); animate opacity, translate and scale.
+- **Motion from tokens only** (`--dur-*`, `--ease`, `--ease-in-out`, `--ease-exit`; `--ease-spring` only on choice controls); buttons that open overlays never scale on press.
 - **Both themes** must read; never a colour that only works on white.
 
 ## Workflow

@@ -82,14 +82,6 @@
     if (tip.host) aim(event)
   }, { passive: true })
 
-  document.addEventListener("pointerdown", () => {
-    if (tip.host) tip.el.style.scale = "0.92"
-  })
-
-  document.addEventListener("pointerup", () => {
-    if (tip.el) tip.el.style.scale = ""
-  })
-
   addEventListener("blur", hideTip)
   document.documentElement.addEventListener("pointerleave", hideTip)
 
@@ -282,7 +274,10 @@
   }
 
 
-  const spring = () => getComputedStyle(document.documentElement).getPropertyValue("--ease-spring").trim() || "ease-out"
+  const motion = () => {
+    const style = getComputedStyle(document.documentElement)
+    return { easing: style.getPropertyValue("--ease").trim() || "ease-out", duration: parseFloat(style.getPropertyValue("--dur-slow")) || 260 }
+  }
   let uid = 0
   const idOf = (el, prefix) => el.id || (el.id = `plinth-${prefix}-${++uid}`)
 
@@ -290,12 +285,12 @@
     const before = new Map(els.map((el) => [el, el.getBoundingClientRect()]))
     change()
     if (still.matches) return
-    const easing = spring()
+    const timing = motion()
     before.forEach((box, el) => {
       const now = el.getBoundingClientRect()
       const dx = box.left - now.left
       const dy = box.top - now.top
-      if (dx || dy) el.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0 0" }], { duration: 320, easing })
+      if (dx || dy) el.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0 0" }], timing)
     })
   }
 
@@ -451,12 +446,7 @@
     if (count) {
       const label = count.dataset.selectionCount || "selected"
       const text = `${checked} ${label}`
-      if (count.textContent !== text && checked > 0) {
-        count.textContent = text
-        count.removeAttribute("data-bump")
-        void count.offsetWidth
-        count.setAttribute("data-bump", "")
-      }
+      if (checked > 0) count.textContent = text
     }
     bar.hidden = checked === 0
   }
@@ -590,9 +580,6 @@
     for (const char of chars) {
       if (!boxes[at]) break
       boxes[at].value = char
-      boxes[at].removeAttribute("data-filled")
-      void boxes[at].offsetWidth
-      boxes[at].setAttribute("data-filled", "")
       at++
     }
     ;(boxes[at] || boxes.at(-1)).focus()
@@ -603,7 +590,7 @@
     const input = event.target
     if (!input.matches?.(".code-input > input")) return
     const chars = input.value.replace(/\s/g, "")
-    if (!chars) return input.removeAttribute("data-filled")
+    if (!chars) return
     input.value = ""
     codeFill(input, chars)
   })
@@ -616,7 +603,6 @@
     if (event.key === "Backspace" && !input.value && boxes[at - 1]) {
       event.preventDefault()
       boxes[at - 1].value = ""
-      boxes[at - 1].removeAttribute("data-filled")
       boxes[at - 1].focus()
     } else if (event.key === "ArrowLeft" && boxes[at - 1]) {
       event.preventDefault()

@@ -633,9 +633,9 @@ window.FAMILIES = [
     layers: ["components.agent"],
     leads: ["Agent"],
     guide: {
-      sizes: [["Composer", "radius 12, 12 × 14 padding, 14 text, `--shadow-composer`"], ["Send", "24 icon button, 12 from the corner"], ["User message", "radius 12, 8 × 12 padding, `--fill-1`, max 85%"], ["Step", "13, 22 indent, 12 status icon"], ["Thread", "12 between messages"]],
+      sizes: [["Composer", "radius 12, 12 × 14 padding, 14 text, `--fill-1`, ring on focus"], ["Send", "24 icon button, 12 from the corner"], ["User message", "radius 12, 8 × 12 padding, `--fill-1`, max 85%"], ["Step", "13, 22 indent, 12 status icon"], ["Thread", "12 between messages"]],
       do: ["Right-align the user, leave the agent full width.", "Show each tool call as a step: done, running or failed.", "Put copy and retry in `.msg-actions` under the reply.", "Keep one composer per screen, at the bottom."],
-      dont: ["No chat bubbles for the agent.", "No borders around the composer; it uses `--shadow-composer`.", "No coloured send button; it is ink."],
+      dont: ["No chat bubbles for the agent.", "No borders or shadow around the composer; it is a field like any input.", "No coloured send button; it is ink."],
       rules: [1, 4, 7, 12],
     },
     examples: [
@@ -735,7 +735,7 @@ window.FAMILIES = [
     layers: ["tokens", "base"],
     leads: ["Tokens", "Typography", "Motion", "Icons"],
     guide: {
-      sizes: [["Type", "28 title, 22 heading, 14 label, 14 body, 13 meta, 12 caption"], ["Weights", "400, 450, 500"], ["Radius", "4, 5, 7, 10, 12, 16"], ["Space", "2, 4, 6, 8, 12, 16, 20, 24, 28, 40, 64, 96"], ["Motion", "120 exit, 200 fade, 320 spring, 460 sheet"]],
+      sizes: [["Type", "28 title, 22 heading, 14 label, 14 body, 13 meta, 12 caption"], ["Weights", "400, 450, 500"], ["Radius", "4, 5, 7, 10, 12, 16"], ["Space", "2, 4, 6, 8, 12, 16, 20, 24, 28, 40, 64, 96"], ["Motion", "120 exit, 180 fade, 260 fold, 400 sheet; no overshoot"]],
       do: ["Take every colour, size, radius and duration from a token.", "Use weight before size for emphasis.", "Set `data-theme` on `<html>` or follow the system.", "Override `--font` on `:root` to rebrand."],
       dont: ["No hex values in your CSS.", "No weights above 500.", "No brand colour; the primary is ink."],
       rules: [2, 3, 8, 9, 10],
@@ -756,7 +756,7 @@ window.FAMILIES = [
       {
         label: "Surfaces",
         html: `<div class="list">
-  <div class="row"><span class="cluster"><span class="avatar avatar-sm" style="background: var(--bg)"></span><span>--bg</span></span><span class="caption">page</span></div>
+  <div class="row"><span class="cluster"><span class="avatar avatar-sm" style="background: var(--bg); box-shadow: inset 0 0 0 1px var(--line)"></span><span>--bg</span></span><span class="caption">page</span></div>
   <div class="row"><span class="cluster"><span class="avatar avatar-sm" style="background: var(--bg-2)"></span><span>--bg-2</span></span><span class="caption">grouped</span></div>
   <div class="row"><span class="cluster"><span class="avatar avatar-sm" style="background: var(--fill-1)"></span><span>--fill-1</span></span><span class="caption">input</span></div>
   <div class="row"><span class="cluster"><span class="avatar avatar-sm" style="background: var(--fill-2)"></span><span>--fill-2</span></span><span class="caption">hover</span></div>
@@ -1021,7 +1021,7 @@ window.FAMILIES.push(
     layers: ["blocks.toolbar"],
     leads: ["Toolbar"],
     guide: {
-      sizes: [["Toolbar", "28 controls, 8 apart"], ["Filter", "24 tall, remove 20 at radius 5 (7 − 2)"], ["Action bar", "radius 10, padding 4, buttons at 6"], ["Sort", "12 arrow, springs when it flips"], ["Check column", "16 box, 12 to the next cell"]],
+      sizes: [["Toolbar", "28 controls, 8 apart"], ["Filter", "24 tall, remove 20 at radius 5 (7 − 2)"], ["Action bar", "radius 10, padding 4, buttons at 6"], ["Sort", "12 arrow, turns when it flips"], ["Check column", "16 box, 12 to the next cell"]],
       do: ["Order the row: search, filters, then views and the primary action at the end.", "Write filters as key and value: “Status is Active”.", "Show the action bar only while rows are selected.", "Sort with `th > button.sort` and say the order with `aria-sort`.", "Put the count first in the action bar and a clear button last."],
       dont: ["No more than one primary in the toolbar.", "No filter chips without a way to remove them.", "No action bar that stays when nothing is selected.", "No sort arrows on columns that cannot sort."],
       rules: [3, 4, 6, 10, 11],
@@ -1113,7 +1113,7 @@ window.FAMILIES.push(
     layers: ["blocks.command"],
     leads: ["Command palette"],
     guide: {
-      sizes: [["Palette", "560 wide, radius 10 like a menu, 12% from the top"], ["Search", "40 tall, 14 text, hairline below"], ["List", "padding 4, items 28 at radius 6 (10 − 4), as in a menu"], ["Group label", "12 at 450, as a menu label"], ["Footer", "28 tall, 12 hints with keys"], ["Trigger", "28, key inset 4 at radius 3"]],
+      sizes: [["Palette", "560 wide, radius 10 like a menu, 12% from the top"], ["Search", "40 tall, 14 text, hairline below"], ["List", "padding 4, items 28 at radius 6 (10 − 4), as in a menu"], ["Group label", "12 at 450, as a menu label"], ["Footer", "40 tall like the search row, 12 hints with 20 keys"], ["Trigger", "28, key inset 4 at radius 3"]],
       do: ["Open it with `data-hotkey=\"k\"` on a `dialog.command`: ⌘K and Ctrl K.", "Group results under short labels: Suggestions, Pages, Actions.", "Add synonyms with `data-keywords` so search finds them.", "Show the shortcut of an action as a quiet `.kbd`.", "Keep an empty state that repeats the query back."],
       dont: ["No more than about eight results per group.", "No icons that repeat the label.", "No second search field on the page that does the same thing."],
       rules: [3, 4, 10, 11],
@@ -1162,6 +1162,7 @@ window.FAMILIES.push(
     </div>
     <div class="command-empty" hidden>No results.</div>
   </div>
+  <div class="command-footer"><span><span class="kbd">↑</span><span class="kbd">↓</span>to move</span><span><span class="kbd">↵</span>to open</span><span><span class="kbd">esc</span>to close</span></div>
 </dialog>`,
       },
       {
@@ -1298,7 +1299,7 @@ window.FAMILIES.push(
     slug: "board",
     block: true,
     name: "Board",
-    lede: "Columns on grey, cards that lift.\nDrag them, or move them with Alt and the arrows.",
+    lede: "Columns on grey, flat cards.\nDrag them, or move them with Alt and the arrows.",
     layers: ["blocks.board"],
     leads: ["Board"],
     guide: {
@@ -1340,7 +1341,7 @@ window.FAMILIES.push(
         label: "Card states",
         html: `<div class="board-column" style="flex: none; width: 248px">
   <div class="board-list" style="padding-top: var(--space-2)">
-    <article class="board-card" draggable="false"><div class="board-card-title">Resting</div><div class="board-card-meta"><span>Shadow raised</span></div></article>
+    <article class="board-card" draggable="false"><div class="board-card-title">Resting</div><div class="board-card-meta"><span>Flat on the column</span></div></article>
     <article class="board-card" draggable="false" data-lifted><div class="board-card-title">Lifted</div><div class="board-card-meta"><span>While it moves</span></div></article>
     <article class="board-card" draggable="false" data-dragging><div class="board-card-title">Slot</div></article>
   </div>
