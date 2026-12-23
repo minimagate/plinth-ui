@@ -1656,10 +1656,6 @@
   .table-scroll {
     max-width: 100%;
     overflow-x: auto;
-
-    & :is(th, td) {
-      white-space: nowrap;
-    }
   }
 
   .table {
