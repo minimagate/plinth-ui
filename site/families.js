@@ -781,3 +781,733 @@ window.FAMILIES = [
     ],
   },
 ]
+
+const UPDOWN = `<svg aria-hidden="true"><use href="#i-updown"/></svg>`
+const calendarDays = ({ selected = [], range = null, today = 23, disabled = [] } = {}) => {
+  const head = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => `<span class="calendar-weekday" aria-hidden="true">${d}</span>`).join("")
+  const cells = [`<button class="calendar-day calendar-outside" tabindex="-1">30</button>`]
+  for (let d = 1; d <= 31; d++) {
+    const cls = ["calendar-day"]
+    const attrs = []
+    if (range) {
+      if (d === range[0]) cls.push("calendar-range-start")
+      if (d === range[1]) cls.push("calendar-range-end")
+      if (d > range[0] && d < range[1]) cls.push("calendar-range")
+      if (d === range[0] || d === range[1]) attrs.push('aria-selected="true"')
+    }
+    if (selected.includes(d)) attrs.push('aria-selected="true"')
+    if (d === today) attrs.push('aria-current="date"')
+    if (disabled.includes(d)) attrs.push("disabled")
+    cells.push(`<button class="${cls.join(" ")}" ${attrs.join(" ")} aria-label="December ${d}, 2026">${d}</button>`)
+  }
+  for (let d = 1; d <= 3; d++) cells.push(`<button class="calendar-day calendar-outside" tabindex="-1">${d}</button>`)
+  return `<div class="calendar-grid">\n    ${head}\n    ${cells.join("\n    ")}\n  </div>`
+}
+const calendarHeader = (title = "December 2026") => `<div class="calendar-header">
+    <span>${title}</span>
+    <button class="btn btn-icon btn-sm" aria-label="Previous month">${I("left")}</button>
+    <button class="btn btn-icon btn-sm" aria-label="Next month">${I("right")}</button>
+  </div>`
+
+window.FAMILIES.push(
+  {
+    slug: "sidebar",
+    block: true,
+    name: "Sidebar",
+    lede: "Workspace, search, groups and a footer\non a 272px grouped column.",
+    layers: ["blocks.sidebar"],
+    leads: ["Sidebar blocks"],
+    guide: {
+      sizes: [["Width", "272, rail 44"], ["Padding", "8, groups 16 apart"], ["Workspace", "28 tall, mark 20 at radius 3 (7 − 4)"], ["Items", "28 tall, 4 × 8, radius 7"], ["Group label", "12 at 450, chevron and action on hover"], ["Tree", "13 text, indent 16, chevron 12"]],
+      do: ["Open with the workspace switcher, then search, then the groups.", "Fold groups with `details.nav-group`; they animate.", "Show shortcuts with a `.kbd` that appears on hover.", "Put the account and one note in `.sidebar-footer`.", "Collapse with `data-sidebar-toggle`; give rail items a `data-tip`."],
+      dont: ["No icons without a label outside the rail.", "No more than one note in the footer.", "No borders between the sidebar and the page; the fill separates them.", "No nesting deeper than one `.nav-sub`."],
+      rules: [1, 3, 4, 10, 11],
+    },
+    examples: [
+      {
+        label: "App sidebar",
+        html: `<aside class="sidebar" id="demo-sidebar">
+  <div class="sidebar-header">
+    <button class="workspace"><span class="workspace-mark">A</span><span>Atlas</span>${UPDOWN}</button>
+    <button class="btn btn-icon btn-sm" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar">${I("panel")}</button>
+  </div>
+  <button class="search-trigger">${I("search")}<span>Search</span><span class="kbd">⌘K</span></button>
+  <nav class="nav">
+    <a class="nav-item" href="#" aria-current="page" data-tip="Home">${I("house")}<span>Home</span></a>
+    <a class="nav-item" href="#" data-tip="Inbox">${I("inbox")}<span>Inbox</span><span class="count">4</span></a>
+    <a class="nav-item" href="#" data-tip="Files">${I("folder")}<span>Files</span><span class="kbd">G F</span></a>
+  </nav>
+  <details class="nav-group" open>
+    <summary>Projects<button class="btn btn-icon btn-sm nav-action" aria-label="New project">${I("plus")}</button></summary>
+    <nav class="nav">
+      <a class="nav-item" href="#" data-tip="Q3 roadmap"><span class="dot tone-live"></span><span>Q3 roadmap</span></a>
+      <a class="nav-item" href="#" data-tip="Brand refresh"><span class="dot"></span><span>Brand refresh</span></a>
+    </nav>
+  </details>
+  <div class="sidebar-footer">
+    <div class="sidebar-note"><strong>Storage</strong><progress class="progress" value="82" max="100"></progress>16.4 of 20 GB used</div>
+    <button class="nav-item" data-tip="Lena Novak"><span class="avatar avatar-sm">LN</span><span>Lena Novak</span>${UPDOWN}</button>
+  </div>
+</aside>`,
+      },
+      {
+        label: "Rail",
+        html: `<aside class="sidebar sidebar-rail">
+  <div class="sidebar-header">
+    <button class="workspace" aria-label="Atlas"><span class="workspace-mark">A</span></button>
+  </div>
+  <nav class="nav">
+    <a class="nav-item" href="#" aria-current="page" aria-label="Home" data-tip="Home">${I("house")}</a>
+    <a class="nav-item" href="#" aria-label="Inbox" data-tip="Inbox">${I("inbox")}</a>
+    <a class="nav-item" href="#" aria-label="Files" data-tip="Files">${I("folder")}</a>
+    <a class="nav-item" href="#" aria-label="Members" data-tip="Members">${I("users")}</a>
+  </nav>
+  <div class="sidebar-footer">
+    <a class="nav-item" href="#" aria-label="Settings" data-tip="Settings">${I("gear")}</a>
+    <button class="nav-item" aria-label="Lena Novak" data-tip="Lena Novak"><span class="avatar avatar-sm">LN</span></button>
+  </div>
+</aside>`,
+      },
+      {
+        label: "Groups",
+        html: `<div class="stack stack-tight s-fit-side">
+  <details class="nav-group" open>
+    <summary>Favourites<button class="btn btn-icon btn-sm nav-action" aria-label="Add favourite">${I("plus")}</button></summary>
+    <nav class="nav">
+      <a class="nav-item" href="#">${I("star")}<span>Pricing review</span><span class="kbd">1</span></a>
+      <a class="nav-item" href="#">${I("star")}<span>Hiring plan</span><span class="kbd">2</span></a>
+    </nav>
+  </details>
+  <details class="nav-group">
+    <summary>Archive</summary>
+    <nav class="nav">
+      <a class="nav-item" href="#">${I("file")}<span>2025 retro</span></a>
+    </nav>
+  </details>
+</div>`,
+      },
+      {
+        label: "Nested",
+        html: `<nav class="nav s-fit-side">
+  <a class="nav-item" href="#">${I("users")}<span>Members</span><span class="count">12</span></a>
+  <a class="nav-item" href="#">${I("gear")}<span>Settings</span></a>
+  <div class="nav nav-sub">
+    <a class="nav-item" href="#">General</a>
+    <a class="nav-item" href="#" aria-current="page">Billing</a>
+    <a class="nav-item" href="#">Security</a>
+  </div>
+</nav>`,
+      },
+      {
+        label: "Tree",
+        html: `<div class="tree s-fit-side" role="tree">
+  <details open>
+    <summary class="tree-item">${I("folder")}<span>atlas</span></summary>
+    <div class="tree">
+      <details open>
+        <summary class="tree-item">${I("folder")}<span>reports</span><span class="count">3</span></summary>
+        <div class="tree">
+          <a class="tree-item" href="#" aria-current="page">${I("file")}<span>q3-summary.md</span></a>
+          <a class="tree-item" href="#">${I("table")}<span>revenue.csv</span></a>
+        </div>
+      </details>
+      <details>
+        <summary class="tree-item">${I("folder")}<span>assets</span></summary>
+        <div class="tree"><a class="tree-item" href="#">${I("image")}<span>cover.png</span></a></div>
+      </details>
+      <a class="tree-item" href="#">${I("file")}<span>README.md</span></a>
+    </div>
+  </details>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: "cards",
+    block: true,
+    name: "Card blocks",
+    lede: "Metrics, sections, hover controls\nand option cards on one grey surface.",
+    layers: ["blocks.card"],
+    leads: ["Card blocks"],
+    guide: {
+      sizes: [["Card", "radius 10, padding 12, header 44"], ["Sections", "12 padding, a hairline between"], ["Metric", "13 label, 22 value at 500, 12 delta"], ["Spark", "24 tall, 2 between bars"], ["Options", "track 2 at radius 10, options at 8"], ["Identity", "avatar 28 with 14 name and 12 meta"]],
+      do: ["Group facts that belong together; one card per subject.", "Reveal edit controls with `.card-controls` on hover.", "Split a card with `.card-section`, never with nested cards.", "Pick plans or modes with `.options`: the selection rises like a segment.", "Keep metric deltas neutral; the arrow says the direction."],
+      dont: ["No green or red deltas; colour means status.", "No cards inside cards.", "No borders around option cards; the raised fill marks the choice.", "No charts with axes in a card; a spark is enough."],
+      rules: [1, 4, 7, 8, 12],
+    },
+    examples: [
+      {
+        label: "Metric",
+        html: `<div class="card s-fit">
+  <div class="card-body metric">
+    <span class="metric-label">Active members</span>
+    <span class="metric-value">1,284<span class="delta">${I("up")}4.2%</span></span>
+    <div class="spark" aria-hidden="true"><i style="--v:0.3"></i><i style="--v:0.42"></i><i style="--v:0.36"></i><i style="--v:0.5"></i><i style="--v:0.46"></i><i style="--v:0.58"></i><i style="--v:0.52"></i><i style="--v:0.4"></i><i style="--v:0.55"></i><i style="--v:0.62"></i><i style="--v:0.6"></i><i style="--v:0.7"></i><i style="--v:0.66"></i><i style="--v:0.58"></i><i style="--v:0.72"></i><i style="--v:0.8"></i><i style="--v:0.74"></i><i style="--v:0.86"></i><i style="--v:0.78"></i><i style="--v:0.9"></i><i style="--v:0.84"></i><i style="--v:0.95"></i><i style="--v:0.88"></i><i style="--v:1"></i></div>
+  </div>
+</div>`,
+      },
+      {
+        label: "Metrics strip",
+        wide: true,
+        html: `<div class="metrics">
+  <div class="metric"><span class="metric-label">Requests</span><span class="metric-value">48.2k<small>/ day</small></span><span class="delta">${I("up")}12% vs last week</span></div>
+  <div class="metric"><span class="metric-label">Median latency</span><span class="metric-value">184<small>ms</small></span><span class="delta">${I("arrowdown")}9 ms</span></div>
+  <div class="metric"><span class="metric-label">Error rate</span><span class="metric-value">0.08%</span><span class="delta">${I("minus")}No change</span></div>
+</div>`,
+      },
+      {
+        label: "Hover controls",
+        html: `<div class="card s-fit">
+  <div class="card-header">
+    <div class="identity"><span class="avatar">AO</span><div class="identity-text"><span class="identity-name">Amara Okafor</span><span class="identity-meta">Design lead</span></div></div>
+    <div class="card-controls">
+      <button class="btn btn-icon btn-sm" aria-label="Message">${I("mail")}</button>
+      <button class="btn btn-icon btn-sm" aria-label="More">${I("dots")}</button>
+    </div>
+  </div>
+  <div class="card-body list">
+    <div class="row"><span>Projects</span><span class="num">7</span></div>
+    <div class="row"><span>Last active</span><span>4 min ago</span></div>
+  </div>
+  <div class="card-footer"><span>Joined March 2024</span><span class="badge tone-green">Active</span></div>
+</div>`,
+      },
+      {
+        label: "Sections",
+        html: `<div class="card s-fit">
+  <div class="card-header"><span class="card-title">Q3 roadmap</span><span class="badge tone-orange">In review</span></div>
+  <div class="card-section">
+    <div class="card-section-title">Owner</div>
+    <div class="identity"><span class="avatar avatar-sm">KT</span><span class="identity-name">Kenji Tanaka</span></div>
+  </div>
+  <div class="card-section">
+    <div class="card-section-title">Next</div>
+    <div class="list">
+      <div class="row"><span>Pricing page copy</span><span>Fri</span></div>
+      <div class="row"><span>Board review</span><span>Oct 14</span></div>
+    </div>
+  </div>
+</div>`,
+      },
+      {
+        label: "Options",
+        html: `<fieldset class="options s-fit-option" aria-label="Plan">
+  <label class="option"><input class="radio" type="radio" name="plan"><span class="option-text"><span class="option-title">Starter</span><span class="option-hint">3 members, 5 GB</span></span><span class="option-meta">Free</span></label>
+  <label class="option"><input class="radio" type="radio" name="plan" checked><span class="option-text"><span class="option-title">Team</span><span class="option-hint">Unlimited members, 1 TB</span></span><span class="option-meta">$12 / seat</span></label>
+  <label class="option"><input class="radio" type="radio" name="plan" disabled><span class="option-text"><span class="option-title">Enterprise</span><span class="option-hint">Talk to sales</span></span></label>
+</fieldset>`,
+      },
+      {
+        label: "Option row",
+        html: `<fieldset class="options options-row s-fit-option" aria-label="Appearance">
+  <label class="option"><input class="radio" type="radio" name="look"><span class="option-text"><span class="option-title">Light</span><span class="option-hint">Always</span></span></label>
+  <label class="option"><input class="radio" type="radio" name="look"><span class="option-text"><span class="option-title">Dark</span><span class="option-hint">Always</span></span></label>
+  <label class="option"><input class="radio" type="radio" name="look" checked><span class="option-text"><span class="option-title">System</span><span class="option-hint">Automatic</span></span></label>
+</fieldset>`,
+      },
+    ],
+  },
+  {
+    slug: "toolbar",
+    block: true,
+    name: "Toolbar and selection",
+    lede: "Search, filter chips and views in one row.\nA floating bar for what you selected.",
+    layers: ["blocks.toolbar"],
+    leads: ["Toolbar"],
+    guide: {
+      sizes: [["Toolbar", "28 controls, 8 apart"], ["Filter", "24 tall, remove 20 at radius 5 (7 − 2)"], ["Action bar", "radius 10, padding 4, buttons at 6"], ["Sort", "12 arrow, springs when it flips"], ["Check column", "16 box, 12 to the next cell"]],
+      do: ["Order the row: search, filters, then views and the primary action at the end.", "Write filters as key and value: “Status is Active”.", "Show the action bar only while rows are selected.", "Sort with `th > button.sort` and say the order with `aria-sort`.", "Put the count first in the action bar and a clear button last."],
+      dont: ["No more than one primary in the toolbar.", "No filter chips without a way to remove them.", "No action bar that stays when nothing is selected.", "No sort arrows on columns that cannot sort."],
+      rules: [3, 4, 6, 10, 11],
+    },
+    examples: [
+      {
+        label: "Toolbar",
+        wide: true,
+        html: `<div class="stack">
+  <div class="toolbar">
+    <div class="input-group">${I("search")}<input class="input" placeholder="Search files" aria-label="Search files"></div>
+    <button class="btn btn-ghost">${I("filter")}Filter</button>
+    <div class="toolbar-end">
+      <div class="segmented" role="tablist" aria-label="View">
+        <button class="segment" role="tab" aria-selected="true">List</button>
+        <button class="segment" role="tab" aria-selected="false">Board</button>
+      </div>
+      <button class="btn btn-primary">${I("upload")}Upload</button>
+    </div>
+  </div>
+  <div class="filters">
+    <span class="filter"><span>Status</span><span>is</span><button class="filter-value">Active</button><button class="filter-remove" aria-label="Remove status filter">${I("x")}</button></span>
+    <span class="filter"><span>Owner</span><span>is</span><button class="filter-value">Lena Novak</button><button class="filter-remove" aria-label="Remove owner filter">${I("x")}</button></span>
+    <span class="filter"><span>Type</span><span>is any of</span><button class="filter-value">pdf, csv</button><button class="filter-remove" aria-label="Remove type filter">${I("x")}</button></span>
+  </div>
+</div>`,
+      },
+      {
+        label: "Selection",
+        wide: true,
+        html: `<div class="table-scroll" data-selection="files-bar">
+  <table class="table">
+    <thead><tr><th><input class="check" type="checkbox" data-select-all aria-label="Select all"></th><th>File</th><th>Owner</th><th class="num">Size</th></tr></thead>
+    <tbody>
+      <tr><td><input class="check" type="checkbox" data-select aria-label="Select Q3 summary.pdf"></td><td>Q3 summary.pdf</td><td>Amara Okafor</td><td class="num">2.4 MB</td></tr>
+      <tr><td><input class="check" type="checkbox" data-select aria-label="Select revenue.csv"></td><td>revenue.csv</td><td>Lena Novak</td><td class="num">812 KB</td></tr>
+      <tr><td><input class="check" type="checkbox" data-select aria-label="Select brand-kit.zip"></td><td>brand-kit.zip</td><td>Kenji Tanaka</td><td class="num">48.1 MB</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="action-bar" id="files-bar" hidden>
+  <span class="action-bar-count" data-selection-count="selected">0 selected</span>
+  <span class="divider-v"></span>
+  <button class="btn btn-ghost btn-sm">${I("download")}Download</button>
+  <button class="btn btn-ghost btn-sm">${I("share")}Share</button>
+  <button class="btn btn-ghost btn-sm">${I("trash")}Delete</button>
+  <button class="btn btn-icon btn-sm" data-selection-clear aria-label="Clear selection">${I("x")}</button>
+</div>`,
+      },
+      {
+        label: "Sortable",
+        wide: true,
+        html: `<table class="table">
+  <thead><tr><th aria-sort="ascending"><button class="sort">Member</button></th><th><button class="sort">Role</button></th><th class="num"><button class="sort">Storage</button></th></tr></thead>
+  <tbody>
+    <tr><td>Amara Okafor</td><td>Admin</td><td class="num">18.4 GB</td></tr>
+    <tr><td>Kenji Tanaka</td><td>Viewer</td><td class="num">2.1 GB</td></tr>
+    <tr><td>Lena Novak</td><td>Editor</td><td class="num">9.8 GB</td></tr>
+    <tr><td>Sofia Reyes</td><td>Editor</td><td class="num">640 MB</td></tr>
+  </tbody>
+</table>`,
+      },
+      {
+        label: "Action bar",
+        html: `<div class="action-bar action-bar-inline">
+  <span class="action-bar-count">3 selected</span>
+  <span class="divider-v"></span>
+  <button class="btn btn-ghost btn-sm">Archive</button>
+  <button class="btn btn-ghost btn-sm">Move</button>
+  <button class="btn btn-icon btn-sm" aria-label="Clear selection">${I("x")}</button>
+</div>`,
+      },
+      {
+        label: "Filters",
+        html: `<div class="filters">
+  <span class="filter">${I("calendar")}<span>Updated</span><button class="filter-value">Last 7 days</button><button class="filter-remove" aria-label="Remove date filter">${I("x")}</button></span>
+  <span class="filter"><span>Label</span><span>is</span><button class="filter-value">urgent</button><button class="filter-remove" aria-label="Remove label filter">${I("x")}</button></span>
+  <button class="btn btn-ghost btn-sm">${I("plus")}Add filter</button>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: "command",
+    block: true,
+    name: "Command palette",
+    lede: "One field, every action.\nA highlight that glides between results.",
+    layers: ["blocks.command"],
+    leads: ["Command palette"],
+    guide: {
+      sizes: [["Palette", "560 wide, radius 16, 12% from the top"], ["Search", "48 tall, 14 text, hairline below"], ["List", "padding 8, items 36 at radius 8 (16 − 8)"], ["Group label", "12 at 450"], ["Footer", "40 tall, 12 hints with keys"], ["Trigger", "28, key inset 4 at radius 3"]],
+      do: ["Open it with `data-hotkey=\"k\"` on a `dialog.command`: ⌘K and Ctrl K.", "Group results under short labels: Suggestions, Pages, Actions.", "Add synonyms with `data-keywords` so search finds them.", "Show the shortcut of an action as a quiet `.kbd`.", "Keep an empty state that repeats the query back."],
+      dont: ["No more than about eight results per group.", "No icons that repeat the label.", "No second search field on the page that does the same thing."],
+      rules: [3, 4, 10, 11],
+    },
+    examples: [
+      {
+        label: "Palette",
+        wide: true,
+        html: `<div class="command">
+  <div class="command-search">${I("search")}<input placeholder="Search or run a command" aria-label="Command"></div>
+  <div class="command-list">
+    <div class="command-group">
+      <div class="command-label">Suggestions</div>
+      <button class="command-item" data-keywords="add create">${I("plus")}<span>New project</span><span class="kbd">⌘N</span></button>
+      <button class="command-item" data-keywords="people team">${I("users")}<span>Invite members</span></button>
+      <button class="command-item" data-keywords="dark light appearance">${I("moon")}<span>Switch theme</span><span class="kbd">⌘⇧L</span></button>
+    </div>
+    <div class="command-group">
+      <div class="command-label">Projects</div>
+      <button class="command-item">${I("folder")}<span>Q3 roadmap</span><span class="command-meta">Amara Okafor</span></button>
+      <button class="command-item">${I("folder")}<span>Brand refresh</span><span class="command-meta">Lena Novak</span></button>
+      <button class="command-item">${I("folder")}<span>Hiring plan</span><span class="command-meta">Kenji Tanaka</span></button>
+    </div>
+    <div class="command-empty" hidden>No results. Try another word.</div>
+  </div>
+  <div class="command-footer"><span><span class="kbd">↑</span><span class="kbd">↓</span>to move</span><span><span class="kbd">↵</span>to open</span><span><span class="kbd">esc</span>to close</span></div>
+</div>`,
+      },
+      {
+        label: "Dialog",
+        html: `<button class="search-trigger s-fit" commandfor="demo-command" command="show-modal">${I("search")}<span>Search</span><span class="kbd">⌘K</span></button>
+<dialog class="command" id="demo-command" data-hotkey="k" closedby="any" aria-label="Command palette">
+  <div class="command-search">${I("search")}<input placeholder="Search or run a command" aria-label="Command"></div>
+  <div class="command-list">
+    <div class="command-group">
+      <div class="command-label">Go to</div>
+      <button class="command-item">${I("house")}<span>Home</span><span class="kbd">G H</span></button>
+      <button class="command-item">${I("inbox")}<span>Inbox</span><span class="kbd">G I</span></button>
+      <button class="command-item">${I("gear")}<span>Settings</span><span class="kbd">G S</span></button>
+    </div>
+    <div class="command-group">
+      <div class="command-label">Actions</div>
+      <button class="command-item" data-keywords="create add">${I("plus")}<span>New file</span></button>
+      <button class="command-item" data-keywords="link url">${I("link")}<span>Copy link to page</span></button>
+      <button class="command-item" data-keywords="sign out">${I("logout")}<span>Log out</span></button>
+    </div>
+    <div class="command-empty" hidden>No results.</div>
+  </div>
+</dialog>`,
+      },
+      {
+        label: "Trigger",
+        html: `<div class="stack s-fit">
+  <button class="search-trigger">${I("search")}<span>Search files and people</span><span class="kbd">⌘K</span></button>
+  <button class="search-trigger">${I("sparkles")}<span>Ask the agent</span><span class="kbd">⌘J</span></button>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: "inspector",
+    block: true,
+    name: "Inspector",
+    lede: "Properties in two columns,\nvalues you can click to change.",
+    layers: ["blocks.inspector"],
+    leads: ["Inspector"],
+    guide: {
+      sizes: [["Panel", "grouped surface, header 44 with 12 left"], ["Section", "12 sides, hairline between, 12 title"], ["Property row", "32 tall, label 36%, 13 text"], ["Editable value", "hover fill 8 past the text, radius 7"]],
+      do: ["Use `dl.props` for facts about one thing.", "Make a value a `button.prop-edit` when clicking it opens a menu or field.", "Write `Empty` in ink 3 for a missing value instead of a dash.", "Fold long sections with `details.panel-section`.", "Dock it with `.panel-docked` next to `.main`."],
+      dont: ["No form inputs that are always open in an inspector.", "No icons on every label; only where they help scanning.", "No more than one panel per screen."],
+      rules: [1, 3, 8, 12],
+    },
+    examples: [
+      {
+        label: "Panel",
+        html: `<aside class="panel s-fit-side">
+  <div class="panel-header"><span class="panel-title">Q3 summary.pdf</span><button class="btn btn-icon btn-sm" aria-label="More">${I("dots")}</button><button class="btn btn-icon btn-sm" aria-label="Close">${I("x")}</button></div>
+  <div class="panel-section">
+    <dl class="props">
+      <dt>Status</dt><dd><button class="prop-edit"><span class="badge tone-orange">In review</span></button></dd>
+      <dt>Owner</dt><dd><button class="prop-edit"><span class="avatar avatar-sm">AO</span><span>Amara Okafor</span></button></dd>
+      <dt>Due</dt><dd><button class="prop-edit"><span>Oct 14, 2026</span></button></dd>
+      <dt>Label</dt><dd><button class="prop-edit"><span class="prop-empty">Empty</span></button></dd>
+    </dl>
+  </div>
+  <details class="panel-section" open>
+    <summary class="panel-section-title">Details</summary>
+    <dl class="props">
+      <dt>Size</dt><dd class="num">2.4 MB</dd>
+      <dt>Pages</dt><dd class="num">18</dd>
+      <dt>Created</dt><dd>Sep 2, 2026</dd>
+    </dl>
+  </details>
+</aside>`,
+      },
+      {
+        label: "Properties",
+        html: `<dl class="props s-fit-side">
+  <dt>${I("clock")}Updated</dt><dd>4 min ago</dd>
+  <dt>${I("user")}Assignee</dt><dd><button class="prop-edit" popovertarget="demo-assignee"><span class="avatar avatar-sm">LN</span><span>Lena Novak</span></button>
+    <div class="menu" id="demo-assignee" popover role="menu">
+      <button class="menu-item" role="menuitemradio" aria-checked="true"><span class="avatar avatar-sm">LN</span><span>Lena Novak</span>${TICK}</button>
+      <button class="menu-item" role="menuitemradio" aria-checked="false"><span class="avatar avatar-sm">KT</span><span>Kenji Tanaka</span>${TICK}</button>
+    </div>
+  </dd>
+  <dt>${I("star")}Priority</dt><dd><button class="prop-edit"><span>High</span></button></dd>
+  <dt>${I("link")}Link</dt><dd><a href="#">atlas.app/f/8f2a</a></dd>
+</dl>`,
+      },
+      {
+        label: "Collapsed",
+        html: `<div class="panel s-fit-side">
+  <details class="panel-section">
+    <summary class="panel-section-title">Permissions</summary>
+    <dl class="props"><dt>Viewers</dt><dd class="num">12</dd><dt>Editors</dt><dd class="num">3</dd></dl>
+  </details>
+  <details class="panel-section">
+    <summary class="panel-section-title">History</summary>
+    <dl class="props"><dt>Versions</dt><dd class="num">9</dd></dl>
+  </details>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: "feed",
+    block: true,
+    name: "Feed and comments",
+    lede: "Who did what, and when.\nA hairline ties each event to the next.",
+    layers: ["blocks.feed"],
+    leads: ["Activity feed"],
+    guide: {
+      sizes: [["Mark", "20 avatar or icon, line 1 at the centre"], ["Event", "13 text, 16 between events"], ["Comment", "avatar 28, 14 body, 12 time"], ["Reaction", "24 tall, radius 7"], ["Inbox row", "8 dot, 14 title, 13 snippet"]],
+      do: ["Bold only the actor and the object: “**Lena** moved **Q3 roadmap**”.", "Use relative time under a day, then dates.", "Quote a comment in `.feed-quote` inside the event.", "Mark unread inbox rows with `data-unread`; the dot and weight follow.", "Toggle reactions with `aria-pressed`; the count follows."],
+      dont: ["No coloured icons unless the event is a status change.", "No timestamps in full ISO form.", "No avatars bigger than 28 in a feed."],
+      rules: [3, 7, 8, 12],
+    },
+    examples: [
+      {
+        label: "Activity",
+        html: `<div class="feed s-fit-feed">
+  <div class="feed-item"><span class="avatar avatar-sm">LN</span><div class="feed-body"><strong>Lena Novak</strong> moved <strong>Q3 roadmap</strong> to In review</div><span class="feed-time">4m</span></div>
+  <div class="feed-item"><span class="avatar avatar-sm">KT</span><div class="feed-body"><strong>Kenji Tanaka</strong> commented<div class="feed-quote">Can we ship the pricing copy on Friday?</div></div><span class="feed-time">1h</span></div>
+  <div class="feed-item"><span class="feed-icon">${I("upload")}</span><div class="feed-body"><strong>Amara Okafor</strong> uploaded 3 files</div><span class="feed-time">Oct 9</span></div>
+  <div class="feed-item"><span class="feed-icon">${I("plus")}</span><div class="feed-body"><strong>Amara Okafor</strong> created the project</div><span class="feed-time">Oct 2</span></div>
+</div>`,
+      },
+      {
+        label: "Timeline",
+        html: `<div class="feed s-fit-feed">
+  <div class="feed-item"><span class="feed-icon"><span class="dot tone-live"></span></span><div class="feed-body"><strong>Deploy</strong> is running</div><span class="feed-time">now</span></div>
+  <div class="feed-item"><span class="feed-icon"><span class="dot tone-green"></span></span><div class="feed-body"><strong>Tests</strong> passed, 214 of 214</div><span class="feed-time">2m</span></div>
+  <div class="feed-item"><span class="feed-icon"><span class="dot tone-red"></span></span><div class="feed-body"><strong>Lint</strong> failed on 2 files, then passed</div><span class="feed-time">6m</span></div>
+</div>`,
+      },
+      {
+        label: "Comment",
+        html: `<div class="comment s-fit-feed">
+  <span class="avatar">SR</span>
+  <div class="comment-main">
+    <div class="comment-head"><strong>Sofia Reyes</strong><span>2 h</span></div>
+    <p class="comment-body">The new onboarding cut drop-off from 31% to 22%. I’d keep the checklist and drop the tour.</p>
+    <div class="comment-actions">
+      <button class="reaction" aria-pressed="true">👍 <span class="num">4</span></button>
+      <button class="reaction" aria-pressed="false">🎉 <span class="num">1</span></button>
+      <button class="btn btn-ghost btn-sm">Reply</button>
+    </div>
+  </div>
+</div>`,
+      },
+      {
+        label: "Inbox",
+        html: `<div class="list s-fit-feed">
+  <a class="inbox-item" href="#" data-unread><span class="inbox-title">Kenji mentioned you in Q3 roadmap</span><span class="inbox-time">4m</span><span class="inbox-snippet">“@Lena can you check the numbers on slide 6?”</span></a>
+  <a class="inbox-item" href="#" data-unread><span class="inbox-title">Export finished</span><span class="inbox-time">1h</span><span class="inbox-snippet">revenue.csv is ready to download, 812 KB.</span></a>
+  <a class="inbox-item" href="#"><span class="inbox-title">Amara invited you to Brand refresh</span><span class="inbox-time">Oct 9</span><span class="inbox-snippet">You can edit files and comment.</span></a>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: "board",
+    block: true,
+    name: "Board",
+    lede: "Columns on grey, cards that lift.\nDrag them, or move them with Alt and the arrows.",
+    layers: ["blocks.board"],
+    leads: ["Board"],
+    guide: {
+      sizes: [["Column", "248 wide, radius 10, padding 4"], ["Header", "40 tall, 13 at 500, count in 12"], ["Card", "radius 6 (10 − 4), padding 8, 4 apart"], ["Card text", "13 title, 12 meta 8 below"], ["Add", "28 tall, radius 6"]],
+      do: ["Keep a card to a title and one line of facts.", "Let `plinth.js` make cards draggable and keep the counts.", "Listen for `plinth:move` to save the new order.", "Scroll the board sideways; columns snap."],
+      dont: ["No colour per column; the header names the state.", "No descriptions on cards; open a sheet for details.", "No more than about six columns."],
+      rules: [1, 4, 7, 10],
+    },
+    examples: [
+      {
+        label: "Board",
+        wide: true,
+        html: `<div class="board" style="--board-column: 200px">
+  <section class="board-column" aria-label="To do">
+    <header class="board-header">To do<span class="count">2</span><button class="btn btn-icon btn-sm" aria-label="Add card">${I("plus")}</button></header>
+    <div class="board-list">
+      <article class="board-card"><div class="board-card-title">Write pricing page copy</div><div class="board-card-meta"><span class="tag">copy</span><span>Fri</span><span class="avatar avatar-sm">LN</span></div></article>
+      <article class="board-card"><div class="board-card-title">Interview two designers</div><div class="board-card-meta">${I("clock")}<span>Oct 14</span><span class="avatar avatar-sm">KT</span></div></article>
+    </div>
+    <button class="board-add">${I("plus")}Add card</button>
+  </section>
+  <section class="board-column" aria-label="In progress">
+    <header class="board-header">In progress<span class="count">1</span><button class="btn btn-icon btn-sm" aria-label="Add card">${I("plus")}</button></header>
+    <div class="board-list">
+      <article class="board-card"><div class="board-card-title">Q3 board deck</div><div class="board-card-meta"><span class="badge tone-live">Running</span><span class="avatar avatar-sm">AO</span></div></article>
+    </div>
+    <button class="board-add">${I("plus")}Add card</button>
+  </section>
+  <section class="board-column" aria-label="Done">
+    <header class="board-header">Done<span class="count">1</span><button class="btn btn-icon btn-sm" aria-label="Add card">${I("plus")}</button></header>
+    <div class="board-list">
+      <article class="board-card"><div class="board-card-title">Migrate storage to EU region</div><div class="board-card-meta"><span class="badge tone-green">Done</span><span class="avatar avatar-sm">SR</span></div></article>
+    </div>
+    <button class="board-add">${I("plus")}Add card</button>
+  </section>
+</div>`,
+      },
+      {
+        label: "Card states",
+        html: `<div class="board-column" style="flex: none; width: 248px">
+  <div class="board-list" style="padding-top: var(--space-2)">
+    <article class="board-card" draggable="false"><div class="board-card-title">Resting</div><div class="board-card-meta"><span>Shadow raised</span></div></article>
+    <article class="board-card" draggable="false" data-lifted><div class="board-card-title">Lifted</div><div class="board-card-meta"><span>While it moves</span></div></article>
+    <article class="board-card" draggable="false" data-dragging><div class="board-card-title">Slot</div></article>
+  </div>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: "forms",
+    block: true,
+    name: "Form layout",
+    lede: "Sections with the why on the left,\nfields on the right. Uploads and codes.",
+    layers: ["blocks.form"],
+    leads: ["Form layout"],
+    guide: {
+      sizes: [["Section", "28 above and below, hairline between"], ["Columns", "2 : 3 from 600 wide, 40 apart"], ["Fields", "16 apart, rows of two 12 apart"], ["Affix", "28, prefix in ink 3"], ["Dropzone", "radius 10, 24 padding, 40 icon"], ["Code", "36 × 44 boxes, 6 apart, 22 digits"]],
+      do: ["Say in the hint why a section matters, in one sentence.", "Pair short fields with `.form-row`.", "End with `.form-footer`: a note left, actions right.", "Show each upload as a `.file` row with its progress.", "Let `plinth.js` move focus and handle paste in `.code-input`."],
+      dont: ["No dashed borders on the dropzone; the fill and icon carry it.", "No three-column forms.", "No placeholder-only labels in sections."],
+      rules: [1, 3, 6, 11, 12],
+    },
+    examples: [
+      {
+        label: "Sections",
+        wide: true,
+        html: `<form class="form" onsubmit="return false">
+  <section class="form-section">
+    <div><h3 class="form-section-title">Profile</h3><p class="form-section-hint">Shown on your comments and in the member list.</p></div>
+    <div class="form-fields">
+      <div class="form-row">
+        <label class="field"><span class="field-label">First name</span><input class="input" value="Lena"></label>
+        <label class="field"><span class="field-label">Last name</span><input class="input" value="Novak"></label>
+      </div>
+      <label class="field"><span class="field-label">Profile link</span><span class="input-affix"><span>atlas.app/</span><input class="input" value="lena"></span></label>
+    </div>
+  </section>
+  <section class="form-section">
+    <div><h3 class="form-section-title">Workspace</h3><p class="form-section-hint">Applies to everyone in Atlas.</p></div>
+    <div class="form-fields">
+      <label class="field"><span class="field-label">Default role</span><select class="input"><option>Viewer</option><option selected>Editor</option></select><span class="field-hint">New members join with this role.</span></label>
+    </div>
+  </section>
+  <div class="form-footer"><span class="caption">Saved 4 min ago</span><button class="btn btn-text" type="button">Cancel</button><button class="btn btn-primary">Save</button></div>
+</form>`,
+      },
+      {
+        label: "Upload",
+        html: `<div class="stack s-fit-feed">
+  <label class="dropzone">
+    <input type="file" multiple aria-label="Upload files">
+    <span class="dropzone-icon">${I("upload")}</span>
+    <strong>Drop files or click to upload</strong>
+    <span>PDF, CSV or PNG, up to 50 MB each</span>
+  </label>
+  <div class="list">
+    <div class="file"><span class="file-icon">${I("file")}</span><div class="file-main"><span class="file-name">q3-summary.pdf</span><progress class="progress" value="64" max="100"></progress><span class="file-meta">1.5 of 2.4 MB</span></div><button class="btn btn-icon btn-sm" aria-label="Cancel upload">${I("x")}</button></div>
+    <div class="file"><span class="file-icon">${I("table")}</span><div class="file-main"><span class="file-name">revenue.csv</span><span class="file-meta">812 KB · Uploaded</span></div><button class="btn btn-icon btn-sm" aria-label="Remove file">${I("trash")}</button></div>
+  </div>
+</div>`,
+      },
+      {
+        label: "Code",
+        html: `<div class="field">
+  <span class="field-label" id="code-label">Verification code</span>
+  <div class="code-input" role="group" aria-labelledby="code-label">
+    <input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 1">
+    <input inputmode="numeric" maxlength="6" aria-label="Digit 2">
+    <input inputmode="numeric" maxlength="6" aria-label="Digit 3">
+    <span class="code-input-gap" aria-hidden="true"></span>
+    <input inputmode="numeric" maxlength="6" aria-label="Digit 4">
+    <input inputmode="numeric" maxlength="6" aria-label="Digit 5">
+    <input inputmode="numeric" maxlength="6" aria-label="Digit 6">
+  </div>
+  <span class="field-hint">Sent to lena@atlas.app. Paste works too.</span>
+</div>`,
+      },
+      {
+        label: "Affix",
+        html: `<div class="stack s-fit">
+  <span class="input-affix"><span>https://</span><input class="input" value="atlas.app" aria-label="Domain"></span>
+  <span class="input-affix"><input class="input" value="250" aria-label="Limit"><span>GB</span></span>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: "steps",
+    block: true,
+    name: "Steps and checklists",
+    lede: "Where you are, what is done,\nwhat comes next.",
+    layers: ["blocks.steps"],
+    leads: ["Steps"],
+    guide: {
+      sizes: [["Marker", "20 circle, 12 number at 450"], ["Connector", "hairline, ink 3 once passed"], ["Vertical", "20 between steps, 12 hint"], ["Checklist row", "40 tall, 16 ring, chevron 14"], ["Open row", "28 indent, 12 below"]],
+      do: ["Mark the current step with `aria-current=\"step\"`; earlier steps turn done on their own.", "Keep step names to one or two words.", "Use a checklist for onboarding: each row opens to one sentence and one action.", "Mark finished rows with `data-done` and say the count in the header."],
+      dont: ["No green ticks; done is ink, like the rest.", "No more than five steps in a row.", "No numbers in the label; the marker counts."],
+      rules: [3, 7, 10, 12],
+    },
+    examples: [
+      {
+        label: "Stepper",
+        wide: true,
+        html: `<ol class="stepper" aria-label="Setup">
+  <li class="stepper-item">Account</li>
+  <li class="stepper-item">Workspace</li>
+  <li class="stepper-item" aria-current="step">Invite</li>
+  <li class="stepper-item">Billing</li>
+</ol>`,
+      },
+      {
+        label: "Vertical",
+        html: `<ol class="stepper stepper-vertical s-fit-feed" aria-label="Import">
+  <li class="stepper-item"><span class="stepper-text">Connect source<small>Google Drive, 214 files found</small></span></li>
+  <li class="stepper-item" aria-current="step"><span class="stepper-text">Map fields<small>Match columns to properties</small></span></li>
+  <li class="stepper-item"><span class="stepper-text">Import<small>About 2 minutes</small></span></li>
+</ol>`,
+      },
+      {
+        label: "Checklist",
+        html: `<div class="card s-fit-feed">
+  <div class="card-header"><span class="card-title">Get started</span><span class="caption num">2 of 4</span></div>
+  <div class="card-body">
+    <progress class="progress" value="50" max="100" aria-label="Setup progress"></progress>
+    <div class="checklist" style="margin-top: var(--space-4)">
+      <details class="checklist-item" data-done><summary>Create a workspace</summary><div>Done on Oct 2.</div></details>
+      <details class="checklist-item" data-done><summary>Upload your first file</summary><div>q3-summary.pdf, 2.4 MB.</div></details>
+      <details class="checklist-item" open><summary>Invite your team</summary><div>Members see every project you share.<button class="btn btn-sm btn-primary">Invite members</button></div></details>
+      <details class="checklist-item"><summary>Connect a source</summary><div>Sync files from Google Drive or Dropbox.<button class="btn btn-sm">Connect</button></div></details>
+    </div>
+  </div>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: "calendar",
+    block: true,
+    name: "Calendar",
+    lede: "A month of 32px days.\nToday has a dot, a range has a band.",
+    layers: ["blocks.calendar"],
+    leads: ["Calendar"],
+    guide: {
+      sizes: [["Day", "32 square, radius 7, 13 tabular"], ["Weekday", "24 tall, 12 at 450"], ["Header", "28, 14 month at 500"], ["Today", "500 weight, 4 dot below"], ["Range", "fill 1 band, ends in ink"]],
+      do: ["Start weeks on Monday unless the locale says Sunday.", "Mark today with `aria-current=\"date\"` and the pick with `aria-selected`.", "Give each day an `aria-label` with the full date.", "Put it in a `.popover` under a date field; the popover pads it."],
+      dont: ["No colour for weekends.", "No week numbers unless people plan by week.", "No disabled days without a reason in the hint."],
+      rules: [4, 7, 11],
+    },
+    examples: [
+      {
+        label: "Month",
+        html: `<div class="calendar" data-select>
+  ${calendarHeader()}
+  ${calendarDays({ selected: [18], disabled: [25, 26] })}
+</div>`,
+      },
+      {
+        label: "Range",
+        html: `<div class="calendar">
+  ${calendarHeader()}
+  ${calendarDays({ range: [9, 17] })}
+</div>`,
+      },
+      {
+        label: "Date field",
+        html: `<label class="field s-fit">
+  <span class="field-label">Due date</span>
+  <button class="input" type="button" popovertarget="demo-date">${I("calendar")}Dec 18, 2026</button>
+</label>
+<div class="popover" id="demo-date" popover>
+  <div class="calendar" data-select>
+    ${calendarHeader()}
+    ${calendarDays({ selected: [18] })}
+  </div>
+</div>`,
+      },
+    ],
+  },
+)

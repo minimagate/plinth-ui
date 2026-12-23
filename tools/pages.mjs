@@ -12,6 +12,8 @@ const icons = {
   clock: "clock", sparkles: "sparkles", database: "database", layers: "layers", filter: "list-filter", plus: "plus", code: "code",
   sliders: "sliders-horizontal", lock: "lock", eye: "eye", panel: "panel-left", logout: "log-out", send: "send",
   external: "external-link", sun: "sun", moon: "moon",
+  updown: "chevrons-up-down", grip: "grip-vertical", arrowdown: "arrow-down", command: "command", image: "image",
+  minus: "minus", monitor: "monitor", zap: "zap", vdots: "ellipsis-vertical", pin: "square", eyeoff: "eye-off",
 }
 
 const symbols = Object.entries(icons).map(([id, name]) => {
@@ -37,12 +39,12 @@ for (const f of window.FAMILIES) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta property="og:title" content="Plinth UI">
-  <meta property="og:description" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 25 cascade layers, light and dark, no build step.">
-  <meta property="og:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=2">
+  <meta property="og:description" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 35 cascade layers, light and dark, no build step.">
+  <meta property="og:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=3">
   <meta property="og:image:width" content="2560">
   <meta property="og:image:height" content="1280">
-  <meta property="og:image:alt" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 25 cascade layers, light and dark, no build step.">
-  <meta name="twitter:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=2">
+  <meta property="og:image:alt" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 35 cascade layers, light and dark, no build step.">
+  <meta name="twitter:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=3">
   <meta name="twitter:card" content="summary_large_image">
   <title>${f.name} · Plinth UI</title>
   <meta name="description" content="Plinth UI ${f.name}: one component family of a neutral CSS UI kit for AI agents. Live examples, a playground with an editable HTML snippet and a dark preview switch, the family's rules from AGENTS.md, and its exact CSS from plinth.css with a copy button.">

@@ -5,7 +5,7 @@ description: Build or restyle any web page, app screen, dashboard, form or agent
 
 # Plinth UI
 
-Plinth is one stylesheet of tokens, layout primitives and plain HTML components, set in the system font, with light and dark built in. Build screens from its classes; write almost no CSS of your own.
+Plinth is one stylesheet of tokens, layout primitives, plain HTML components and blocks (sidebar, command palette, toolbar, inspector, board, form layout, feed, steps, calendar), set in the system font, with light and dark built in. Build screens from its classes; write almost no CSS of your own.
 
 ## Setup
 
@@ -15,7 +15,7 @@ Plinth is one stylesheet of tokens, layout primitives and plain HTML components,
 ```html
 <html lang="en">                             <!-- data-theme="light" or "dark" to force one; omit to follow the system -->
 <link rel="stylesheet" href="plinth.css">
-<script src="plinth.js" defer></script>    <!-- optional: cursor labels, sliding indicators, anchored menus, toasts -->
+<script src="plinth.js" defer></script>    <!-- optional: indicators, menus, toasts, command palette, selection, sorting, drag and drop -->
 ```
 
 Plinth sits in `@layer plinth.*`, so your unlayered CSS wins. Use its tokens (`var(--space-5)`, `var(--ink-2)`) in anything you add, never raw values.
@@ -34,7 +34,7 @@ Plinth sits in `@layer plinth.*`, so your unlayered CSS wins. Use its tokens (`v
 ## Workflow
 
 1. Pick a page recipe from `references/layout.md` (app shell + list, settings, centred form, dashboard).
-2. Fill it with components from `references/components.md`. Read only the families you need.
+2. Reach for a block from `references/blocks.md` (sidebar, toolbar, command palette, inspector, board, form layout, feed, steps, calendar) before writing layout CSS, then fill it with components from `references/components.md`. Read only the families you need.
 3. Icons: inline Lucide SVG with `class="lucide"` and `aria-hidden="true"`; see `references/icons-and-js.md`.
 4. Need a token value or the motion scale? `references/tokens.md`. Full rules: `references/rules.md`.
 

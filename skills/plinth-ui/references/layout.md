@@ -19,7 +19,7 @@ Vertical rhythm: 4 between a label and its text, 6 between a field label and inp
 
 Widths: forms and auth 430 (`.page-narrow`), reading 578 (`.page-copy`, `.page-description`), app pages 840 (`.page`), dashboards 1200 (`.page-wide`).
 
-Density: one title per page, one primary action. Prefer a list with hairlines over a grid of cards; use cards only to group facts that belong together. Never nest cards. Keep a screen to two text sizes plus the title.
+Density: one title per page, one primary action. Prefer a list with hairlines over a grid of cards; use cards only to group facts that belong together. Never nest cards. Keep a screen to two text sizes plus the title. Build screens from the blocks at the end of this file (sidebar, toolbar, inspector, board, form layout) before writing layout CSS.
 
 Layout primitives: `.app` (sidebar + main grid), `.main`, `.page` (+ `.page-narrow`, `.page-copy`, `.page-wide`, `.page-center`), `.page-header`, `.page-description`, `.section`, `.section-header`, `.section-title`, `.stack` (+ `.stack-tight` 6, `.stack-loose` 24), `.cluster` (wrapping row, gap 8), `.spread` (space-between row), `.grid` (auto-fill cards ≥240, gap 12), `.setting` (+ `.setting-title`, `.setting-hint`).
 

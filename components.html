@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta property="og:title" content="Plinth UI">
-  <meta property="og:description" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 25 cascade layers, light and dark, no build step.">
-  <meta property="og:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=2">
+  <meta property="og:description" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 35 cascade layers, light and dark, no build step.">
+  <meta property="og:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=3">
   <meta property="og:image:width" content="2560">
   <meta property="og:image:height" content="1280">
-  <meta property="og:image:alt" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 25 cascade layers, light and dark, no build step.">
-  <meta name="twitter:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=2">
+  <meta property="og:image:alt" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 35 cascade layers, light and dark, no build step.">
+  <meta name="twitter:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=3">
   <meta name="twitter:card" content="summary_large_image">
   <title>Components · Plinth UI</title>
   <meta name="description" content="Plinth UI components: every component of an HTML and CSS kit for AI agents, rendered live, one row per component: dialog, menu, buttons, fields, choices, segmented tabs, status, card, table, navigation, feedback, progress and an agent thread. Then a full list linking to one page per component family. Light and dark.">
   <meta name="description" content="Every Plinth UI component, rendered with plinth.css and plinth.js.">
-  <link rel="stylesheet" href="plinth.css?v=30">
-  <link rel="stylesheet" href="site.css?v=30">
+  <link rel="stylesheet" href="plinth.css?v=31">
+  <link rel="stylesheet" href="site.css?v=31">
   <script>
     const storedTheme = localStorage.getItem("plinth-theme")
     if (storedTheme === "light" || storedTheme === "dark") document.documentElement.dataset.theme = storedTheme
@@ -77,6 +77,17 @@
       <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+      <symbol id="i-updown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+      <symbol id="i-arrowdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+      <symbol id="i-command" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></symbol>
+      <symbol id="i-vdots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+      <symbol id="i-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
     </defs>
   </svg>
 
@@ -91,7 +102,7 @@
   <main class="s-page">
     <header class="s-hero">
       <h1 class="s-voice" data-intro>Every <span data-scramble data-scramble-delay="120">component</span>,<br>live on the page</h1>
-      <p class="s-voice s-voice-quiet" data-intro style="--d: 120ms">Rendered with plinth.css and plinth.js.<br>14 family pages with CSS and a playground.</p>
+      <p class="s-voice s-voice-quiet" data-intro style="--d: 120ms">Rendered with plinth.css and plinth.js.<br>24 family pages with CSS and a playground.</p>
       <nav class="s-families" aria-label="Families" data-intro style="--d: 240ms">
         <a class="s-chip" href="components/buttons.html">Buttons</a>
         <a class="s-chip" href="components/fields.html">Fields</a>
@@ -107,6 +118,18 @@
         <a class="s-chip" href="components/agent.html">Agent</a>
         <a class="s-chip" href="components/layout.html">Layout</a>
         <a class="s-chip" href="components/foundations.html">Foundations</a>
+      </nav>
+      <nav class="s-families" aria-label="Blocks" data-intro style="--d: 300ms">
+        <a class="s-chip" href="components/sidebar.html">Sidebar</a>
+        <a class="s-chip" href="components/cards.html">Card blocks</a>
+        <a class="s-chip" href="components/toolbar.html">Toolbar and selection</a>
+        <a class="s-chip" href="components/command.html">Command palette</a>
+        <a class="s-chip" href="components/inspector.html">Inspector</a>
+        <a class="s-chip" href="components/feed.html">Feed and comments</a>
+        <a class="s-chip" href="components/board.html">Board</a>
+        <a class="s-chip" href="components/forms.html">Form layout</a>
+        <a class="s-chip" href="components/steps.html">Steps and checklists</a>
+        <a class="s-chip" href="components/calendar.html">Calendar</a>
       </nav>
     </header>
 
@@ -432,6 +455,498 @@
       </article>
     </section>
 
+
+    <!-- blocks:start -->
+    <section class="s-block s-blocks" aria-labelledby="blocks">
+      <header class="s-block-head" data-reveal>
+        <h2 class="s-voice" id="blocks">Blocks</h2>
+        <p class="s-voice s-voice-quiet">Sidebars, palettes, boards and inspectors,<br>built from the same tokens and parts.</p>
+      </header>
+      <div class="s-shows">
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Command palette</h2></div>
+          <div class="s-show-about"><p>One field, every action. A highlight that glides between results.</p><a class="s-chip" href="components/command.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell s-span-2">
+          <div class="s-stage">
+            <div class="command">
+              <div class="command-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input placeholder="Search or run a command" aria-label="Command"></div>
+              <div class="command-list">
+                <div class="command-group">
+                  <div class="command-label">Suggestions</div>
+                  <button class="command-item" data-keywords="add create"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>New project</span><span class="kbd">⌘N</span></button>
+                  <button class="command-item" data-keywords="people team"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Invite members</span></button>
+                  <button class="command-item" data-keywords="dark light appearance"><svg aria-hidden="true"><use href="#i-moon"/></svg><span>Switch theme</span><span class="kbd">⌘⇧L</span></button>
+                </div>
+                <div class="command-group">
+                  <div class="command-label">Projects</div>
+                  <button class="command-item"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Q3 roadmap</span><span class="command-meta">Amara Okafor</span></button>
+                  <button class="command-item"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Brand refresh</span><span class="command-meta">Lena Novak</span></button>
+                  <button class="command-item"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Hiring plan</span><span class="command-meta">Kenji Tanaka</span></button>
+                </div>
+                <div class="command-empty" hidden>No results. Try another word.</div>
+              </div>
+              <div class="command-footer"><span><span class="kbd">↑</span><span class="kbd">↓</span>to move</span><span><span class="kbd">↵</span>to open</span><span><span class="kbd">esc</span>to close</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-cell">
+          <div class="s-stage">
+            <div class="stack s-fit">
+              <button class="search-trigger"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Search files and people</span><span class="kbd">⌘K</span></button>
+              <button class="search-trigger"><svg aria-hidden="true"><use href="#i-sparkles"/></svg><span>Ask the agent</span><span class="kbd">⌘J</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Sidebar</h2></div>
+          <div class="s-show-about"><p>Workspace, search, groups and a footer on a 272px grouped column.</p><a class="s-chip" href="components/sidebar.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell">
+          <div class="s-stage">
+            <aside class="sidebar" id="demo-sidebar">
+              <div class="sidebar-header">
+                <button class="workspace"><span class="workspace-mark">A</span><span>Atlas</span><svg aria-hidden="true"><use href="#i-updown"/></svg></button>
+                <button class="btn btn-icon btn-sm" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar"><svg aria-hidden="true"><use href="#i-panel"/></svg></button>
+              </div>
+              <button class="search-trigger"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Search</span><span class="kbd">⌘K</span></button>
+              <nav class="nav">
+                <a class="nav-item" href="#" aria-current="page" data-tip="Home"><svg aria-hidden="true"><use href="#i-house"/></svg><span>Home</span></a>
+                <a class="nav-item" href="#" data-tip="Inbox"><svg aria-hidden="true"><use href="#i-inbox"/></svg><span>Inbox</span><span class="count">4</span></a>
+                <a class="nav-item" href="#" data-tip="Files"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Files</span><span class="kbd">G F</span></a>
+              </nav>
+              <details class="nav-group" open>
+                <summary>Projects<button class="btn btn-icon btn-sm nav-action" aria-label="New project"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></summary>
+                <nav class="nav">
+                  <a class="nav-item" href="#" data-tip="Q3 roadmap"><span class="dot tone-live"></span><span>Q3 roadmap</span></a>
+                  <a class="nav-item" href="#" data-tip="Brand refresh"><span class="dot"></span><span>Brand refresh</span></a>
+                </nav>
+              </details>
+              <div class="sidebar-footer">
+                <div class="sidebar-note"><strong>Storage</strong><progress class="progress" value="82" max="100"></progress>16.4 of 20 GB used</div>
+                <button class="nav-item" data-tip="Lena Novak"><span class="avatar avatar-sm">LN</span><span>Lena Novak</span><svg aria-hidden="true"><use href="#i-updown"/></svg></button>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <div class="s-cell">
+          <div class="s-stage">
+            <div class="tree s-fit-side" role="tree">
+              <details open>
+                <summary class="tree-item"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>atlas</span></summary>
+                <div class="tree">
+                  <details open>
+                    <summary class="tree-item"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>reports</span><span class="count">3</span></summary>
+                    <div class="tree">
+                      <a class="tree-item" href="#" aria-current="page"><svg aria-hidden="true"><use href="#i-file"/></svg><span>q3-summary.md</span></a>
+                      <a class="tree-item" href="#"><svg aria-hidden="true"><use href="#i-table"/></svg><span>revenue.csv</span></a>
+                    </div>
+                  </details>
+                  <details>
+                    <summary class="tree-item"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>assets</span></summary>
+                    <div class="tree"><a class="tree-item" href="#"><svg aria-hidden="true"><use href="#i-image"/></svg><span>cover.png</span></a></div>
+                  </details>
+                  <a class="tree-item" href="#"><svg aria-hidden="true"><use href="#i-file"/></svg><span>README.md</span></a>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Toolbar and selection</h2></div>
+          <div class="s-show-about"><p>Search, filter chips and views in one row. A floating bar for what you selected.</p><a class="s-chip" href="components/toolbar.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell s-span-2">
+          <div class="s-stage">
+            <div class="stack">
+              <div class="toolbar">
+                <div class="input-group"><svg aria-hidden="true"><use href="#i-search"/></svg><input class="input" placeholder="Search files" aria-label="Search files"></div>
+                <button class="btn btn-ghost"><svg aria-hidden="true"><use href="#i-filter"/></svg>Filter</button>
+                <div class="toolbar-end">
+                  <div class="segmented" role="tablist" aria-label="View">
+                    <button class="segment" role="tab" aria-selected="true">List</button>
+                    <button class="segment" role="tab" aria-selected="false">Board</button>
+                  </div>
+                  <button class="btn btn-primary"><svg aria-hidden="true"><use href="#i-upload"/></svg>Upload</button>
+                </div>
+              </div>
+              <div class="filters">
+                <span class="filter"><span>Status</span><span>is</span><button class="filter-value">Active</button><button class="filter-remove" aria-label="Remove status filter"><svg aria-hidden="true"><use href="#i-x"/></svg></button></span>
+                <span class="filter"><span>Owner</span><span>is</span><button class="filter-value">Lena Novak</button><button class="filter-remove" aria-label="Remove owner filter"><svg aria-hidden="true"><use href="#i-x"/></svg></button></span>
+                <span class="filter"><span>Type</span><span>is any of</span><button class="filter-value">pdf, csv</button><button class="filter-remove" aria-label="Remove type filter"><svg aria-hidden="true"><use href="#i-x"/></svg></button></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s-cell s-span-2">
+          <div class="s-stage">
+            <div class="table-scroll" data-selection="files-bar">
+              <table class="table">
+                <thead><tr><th><input class="check" type="checkbox" data-select-all aria-label="Select all"></th><th>File</th><th>Owner</th><th class="num">Size</th></tr></thead>
+                <tbody>
+                  <tr><td><input class="check" type="checkbox" data-select aria-label="Select Q3 summary.pdf"></td><td>Q3 summary.pdf</td><td>Amara Okafor</td><td class="num">2.4 MB</td></tr>
+                  <tr><td><input class="check" type="checkbox" data-select aria-label="Select revenue.csv"></td><td>revenue.csv</td><td>Lena Novak</td><td class="num">812 KB</td></tr>
+                  <tr><td><input class="check" type="checkbox" data-select aria-label="Select brand-kit.zip"></td><td>brand-kit.zip</td><td>Kenji Tanaka</td><td class="num">48.1 MB</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="action-bar" id="files-bar" hidden>
+              <span class="action-bar-count" data-selection-count="selected">0 selected</span>
+              <span class="divider-v"></span>
+              <button class="btn btn-ghost btn-sm"><svg aria-hidden="true"><use href="#i-download"/></svg>Download</button>
+              <button class="btn btn-ghost btn-sm"><svg aria-hidden="true"><use href="#i-share"/></svg>Share</button>
+              <button class="btn btn-ghost btn-sm"><svg aria-hidden="true"><use href="#i-trash"/></svg>Delete</button>
+              <button class="btn btn-icon btn-sm" data-selection-clear aria-label="Clear selection"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Board</h2></div>
+          <div class="s-show-about"><p>Columns on grey, cards that lift. Drag them, or move them with Alt and the arrows.</p><a class="s-chip" href="components/board.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell s-span-2">
+          <div class="s-stage">
+            <div class="board" style="--board-column: 200px">
+              <section class="board-column" aria-label="To do">
+                <header class="board-header">To do<span class="count">2</span><button class="btn btn-icon btn-sm" aria-label="Add card"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></header>
+                <div class="board-list">
+                  <article class="board-card"><div class="board-card-title">Write pricing page copy</div><div class="board-card-meta"><span class="tag">copy</span><span>Fri</span><span class="avatar avatar-sm">LN</span></div></article>
+                  <article class="board-card"><div class="board-card-title">Interview two designers</div><div class="board-card-meta"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Oct 14</span><span class="avatar avatar-sm">KT</span></div></article>
+                </div>
+                <button class="board-add"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add card</button>
+              </section>
+              <section class="board-column" aria-label="In progress">
+                <header class="board-header">In progress<span class="count">1</span><button class="btn btn-icon btn-sm" aria-label="Add card"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></header>
+                <div class="board-list">
+                  <article class="board-card"><div class="board-card-title">Q3 board deck</div><div class="board-card-meta"><span class="badge tone-live">Running</span><span class="avatar avatar-sm">AO</span></div></article>
+                </div>
+                <button class="board-add"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add card</button>
+              </section>
+              <section class="board-column" aria-label="Done">
+                <header class="board-header">Done<span class="count">1</span><button class="btn btn-icon btn-sm" aria-label="Add card"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></header>
+                <div class="board-list">
+                  <article class="board-card"><div class="board-card-title">Migrate storage to EU region</div><div class="board-card-meta"><span class="badge tone-green">Done</span><span class="avatar avatar-sm">SR</span></div></article>
+                </div>
+                <button class="board-add"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add card</button>
+              </section>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Card blocks</h2></div>
+          <div class="s-show-about"><p>Metrics, sections, hover controls and option cards on one grey surface.</p><a class="s-chip" href="components/cards.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell">
+          <div class="s-stage">
+            <div class="card s-fit">
+              <div class="card-body metric">
+                <span class="metric-label">Active members</span>
+                <span class="metric-value">1,284<span class="delta"><svg aria-hidden="true"><use href="#i-up"/></svg>4.2%</span></span>
+                <div class="spark" aria-hidden="true"><i style="--v:0.3"></i><i style="--v:0.42"></i><i style="--v:0.36"></i><i style="--v:0.5"></i><i style="--v:0.46"></i><i style="--v:0.58"></i><i style="--v:0.52"></i><i style="--v:0.4"></i><i style="--v:0.55"></i><i style="--v:0.62"></i><i style="--v:0.6"></i><i style="--v:0.7"></i><i style="--v:0.66"></i><i style="--v:0.58"></i><i style="--v:0.72"></i><i style="--v:0.8"></i><i style="--v:0.74"></i><i style="--v:0.86"></i><i style="--v:0.78"></i><i style="--v:0.9"></i><i style="--v:0.84"></i><i style="--v:0.95"></i><i style="--v:0.88"></i><i style="--v:1"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s-cell s-span-2">
+          <div class="s-stage">
+            <div class="metrics">
+              <div class="metric"><span class="metric-label">Requests</span><span class="metric-value">48.2k<small>/ day</small></span><span class="delta"><svg aria-hidden="true"><use href="#i-up"/></svg>12% vs last week</span></div>
+              <div class="metric"><span class="metric-label">Median latency</span><span class="metric-value">184<small>ms</small></span><span class="delta"><svg aria-hidden="true"><use href="#i-arrowdown"/></svg>9 ms</span></div>
+              <div class="metric"><span class="metric-label">Error rate</span><span class="metric-value">0.08%</span><span class="delta"><svg aria-hidden="true"><use href="#i-minus"/></svg>No change</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-cell">
+          <div class="s-stage">
+            <fieldset class="options s-fit-option" aria-label="Plan">
+              <label class="option"><input class="radio" type="radio" name="plan"><span class="option-text"><span class="option-title">Starter</span><span class="option-hint">3 members, 5 GB</span></span><span class="option-meta">Free</span></label>
+              <label class="option"><input class="radio" type="radio" name="plan" checked><span class="option-text"><span class="option-title">Team</span><span class="option-hint">Unlimited members, 1 TB</span></span><span class="option-meta">$12 / seat</span></label>
+              <label class="option"><input class="radio" type="radio" name="plan" disabled><span class="option-text"><span class="option-title">Enterprise</span><span class="option-hint">Talk to sales</span></span></label>
+            </fieldset>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Inspector</h2></div>
+          <div class="s-show-about"><p>Properties in two columns, values you can click to change.</p><a class="s-chip" href="components/inspector.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell">
+          <div class="s-stage">
+            <aside class="panel s-fit-side">
+              <div class="panel-header"><span class="panel-title">Q3 summary.pdf</span><button class="btn btn-icon btn-sm" aria-label="More"><svg aria-hidden="true"><use href="#i-dots"/></svg></button><button class="btn btn-icon btn-sm" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+              <div class="panel-section">
+                <dl class="props">
+                  <dt>Status</dt><dd><button class="prop-edit"><span class="badge tone-orange">In review</span></button></dd>
+                  <dt>Owner</dt><dd><button class="prop-edit"><span class="avatar avatar-sm">AO</span><span>Amara Okafor</span></button></dd>
+                  <dt>Due</dt><dd><button class="prop-edit"><span>Oct 14, 2026</span></button></dd>
+                  <dt>Label</dt><dd><button class="prop-edit"><span class="prop-empty">Empty</span></button></dd>
+                </dl>
+              </div>
+              <details class="panel-section" open>
+                <summary class="panel-section-title">Details</summary>
+                <dl class="props">
+                  <dt>Size</dt><dd class="num">2.4 MB</dd>
+                  <dt>Pages</dt><dd class="num">18</dd>
+                  <dt>Created</dt><dd>Sep 2, 2026</dd>
+                </dl>
+              </details>
+            </aside>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Feed and comments</h2></div>
+          <div class="s-show-about"><p>Who did what, and when. A hairline ties each event to the next.</p><a class="s-chip" href="components/feed.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell">
+          <div class="s-stage">
+            <div class="feed s-fit-feed">
+              <div class="feed-item"><span class="avatar avatar-sm">LN</span><div class="feed-body"><strong>Lena Novak</strong> moved <strong>Q3 roadmap</strong> to In review</div><span class="feed-time">4m</span></div>
+              <div class="feed-item"><span class="avatar avatar-sm">KT</span><div class="feed-body"><strong>Kenji Tanaka</strong> commented<div class="feed-quote">Can we ship the pricing copy on Friday?</div></div><span class="feed-time">1h</span></div>
+              <div class="feed-item"><span class="feed-icon"><svg aria-hidden="true"><use href="#i-upload"/></svg></span><div class="feed-body"><strong>Amara Okafor</strong> uploaded 3 files</div><span class="feed-time">Oct 9</span></div>
+              <div class="feed-item"><span class="feed-icon"><svg aria-hidden="true"><use href="#i-plus"/></svg></span><div class="feed-body"><strong>Amara Okafor</strong> created the project</div><span class="feed-time">Oct 2</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-cell">
+          <div class="s-stage">
+            <div class="comment s-fit-feed">
+              <span class="avatar">SR</span>
+              <div class="comment-main">
+                <div class="comment-head"><strong>Sofia Reyes</strong><span>2 h</span></div>
+                <p class="comment-body">The new onboarding cut drop-off from 31% to 22%. I’d keep the checklist and drop the tour.</p>
+                <div class="comment-actions">
+                  <button class="reaction" aria-pressed="true">👍 <span class="num">4</span></button>
+                  <button class="reaction" aria-pressed="false">🎉 <span class="num">1</span></button>
+                  <button class="btn btn-ghost btn-sm">Reply</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Form layout</h2></div>
+          <div class="s-show-about"><p>Sections with the why on the left, fields on the right. Uploads and codes.</p><a class="s-chip" href="components/forms.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell s-span-2">
+          <div class="s-stage">
+            <form class="form" onsubmit="return false">
+              <section class="form-section">
+                <div><h3 class="form-section-title">Profile</h3><p class="form-section-hint">Shown on your comments and in the member list.</p></div>
+                <div class="form-fields">
+                  <div class="form-row">
+                    <label class="field"><span class="field-label">First name</span><input class="input" value="Lena"></label>
+                    <label class="field"><span class="field-label">Last name</span><input class="input" value="Novak"></label>
+                  </div>
+                  <label class="field"><span class="field-label">Profile link</span><span class="input-affix"><span>atlas.app/</span><input class="input" value="lena"></span></label>
+                </div>
+              </section>
+              <section class="form-section">
+                <div><h3 class="form-section-title">Workspace</h3><p class="form-section-hint">Applies to everyone in Atlas.</p></div>
+                <div class="form-fields">
+                  <label class="field"><span class="field-label">Default role</span><select class="input"><option>Viewer</option><option selected>Editor</option></select><span class="field-hint">New members join with this role.</span></label>
+                </div>
+              </section>
+              <div class="form-footer"><span class="caption">Saved 4 min ago</span><button class="btn btn-text" type="button">Cancel</button><button class="btn btn-primary">Save</button></div>
+            </form>
+          </div>
+        </div>
+        <div class="s-cell">
+          <div class="s-stage">
+            <div class="field">
+              <span class="field-label" id="code-label">Verification code</span>
+              <div class="code-input" role="group" aria-labelledby="code-label">
+                <input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 1">
+                <input inputmode="numeric" maxlength="6" aria-label="Digit 2">
+                <input inputmode="numeric" maxlength="6" aria-label="Digit 3">
+                <span class="code-input-gap" aria-hidden="true"></span>
+                <input inputmode="numeric" maxlength="6" aria-label="Digit 4">
+                <input inputmode="numeric" maxlength="6" aria-label="Digit 5">
+                <input inputmode="numeric" maxlength="6" aria-label="Digit 6">
+              </div>
+              <span class="field-hint">Sent to lena@atlas.app. Paste works too.</span>
+            </div>
+          </div>
+        </div>
+        <div class="s-cell">
+          <div class="s-stage">
+            <div class="stack s-fit-feed">
+              <label class="dropzone">
+                <input type="file" multiple aria-label="Upload files">
+                <span class="dropzone-icon"><svg aria-hidden="true"><use href="#i-upload"/></svg></span>
+                <strong>Drop files or click to upload</strong>
+                <span>PDF, CSV or PNG, up to 50 MB each</span>
+              </label>
+              <div class="list">
+                <div class="file"><span class="file-icon"><svg aria-hidden="true"><use href="#i-file"/></svg></span><div class="file-main"><span class="file-name">q3-summary.pdf</span><progress class="progress" value="64" max="100"></progress><span class="file-meta">1.5 of 2.4 MB</span></div><button class="btn btn-icon btn-sm" aria-label="Cancel upload"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+                <div class="file"><span class="file-icon"><svg aria-hidden="true"><use href="#i-table"/></svg></span><div class="file-main"><span class="file-name">revenue.csv</span><span class="file-meta">812 KB · Uploaded</span></div><button class="btn btn-icon btn-sm" aria-label="Remove file"><svg aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Steps and checklists</h2></div>
+          <div class="s-show-about"><p>Where you are, what is done, what comes next.</p><a class="s-chip" href="components/steps.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell s-span-2">
+          <div class="s-stage">
+            <ol class="stepper" aria-label="Setup">
+              <li class="stepper-item">Account</li>
+              <li class="stepper-item">Workspace</li>
+              <li class="stepper-item" aria-current="step">Invite</li>
+              <li class="stepper-item">Billing</li>
+            </ol>
+          </div>
+        </div>
+        <div class="s-cell">
+          <div class="s-stage">
+            <div class="card s-fit-feed">
+              <div class="card-header"><span class="card-title">Get started</span><span class="caption num">2 of 4</span></div>
+              <div class="card-body">
+                <progress class="progress" value="50" max="100" aria-label="Setup progress"></progress>
+                <div class="checklist" style="margin-top: var(--space-4)">
+                  <details class="checklist-item" data-done><summary>Create a workspace</summary><div>Done on Oct 2.</div></details>
+                  <details class="checklist-item" data-done><summary>Upload your first file</summary><div>q3-summary.pdf, 2.4 MB.</div></details>
+                  <details class="checklist-item" open><summary>Invite your team</summary><div>Members see every project you share.<button class="btn btn-sm btn-primary">Invite members</button></div></details>
+                  <details class="checklist-item"><summary>Connect a source</summary><div>Sync files from Google Drive or Dropbox.<button class="btn btn-sm">Connect</button></div></details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="s-show" data-reveal>
+        <header class="s-show-info">
+          <div class="s-show-name"><h2>Calendar</h2></div>
+          <div class="s-show-about"><p>A month of 32px days. Today has a dot, a range has a band.</p><a class="s-chip" href="components/calendar.html">Code and playground</a></div>
+        </header>
+        <div class="s-cell">
+          <div class="s-stage">
+            <div class="calendar" data-select>
+              <div class="calendar-header">
+                <span>December 2026</span>
+                <button class="btn btn-icon btn-sm" aria-label="Previous month"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+                <button class="btn btn-icon btn-sm" aria-label="Next month"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+              </div>
+              <div class="calendar-grid">
+                <span class="calendar-weekday" aria-hidden="true">Mo</span><span class="calendar-weekday" aria-hidden="true">Tu</span><span class="calendar-weekday" aria-hidden="true">We</span><span class="calendar-weekday" aria-hidden="true">Th</span><span class="calendar-weekday" aria-hidden="true">Fr</span><span class="calendar-weekday" aria-hidden="true">Sa</span><span class="calendar-weekday" aria-hidden="true">Su</span>
+                <button class="calendar-day calendar-outside" tabindex="-1">30</button>
+                <button class="calendar-day"  aria-label="December 1, 2026">1</button>
+                <button class="calendar-day"  aria-label="December 2, 2026">2</button>
+                <button class="calendar-day"  aria-label="December 3, 2026">3</button>
+                <button class="calendar-day"  aria-label="December 4, 2026">4</button>
+                <button class="calendar-day"  aria-label="December 5, 2026">5</button>
+                <button class="calendar-day"  aria-label="December 6, 2026">6</button>
+                <button class="calendar-day"  aria-label="December 7, 2026">7</button>
+                <button class="calendar-day"  aria-label="December 8, 2026">8</button>
+                <button class="calendar-day"  aria-label="December 9, 2026">9</button>
+                <button class="calendar-day"  aria-label="December 10, 2026">10</button>
+                <button class="calendar-day"  aria-label="December 11, 2026">11</button>
+                <button class="calendar-day"  aria-label="December 12, 2026">12</button>
+                <button class="calendar-day"  aria-label="December 13, 2026">13</button>
+                <button class="calendar-day"  aria-label="December 14, 2026">14</button>
+                <button class="calendar-day"  aria-label="December 15, 2026">15</button>
+                <button class="calendar-day"  aria-label="December 16, 2026">16</button>
+                <button class="calendar-day"  aria-label="December 17, 2026">17</button>
+                <button class="calendar-day" aria-selected="true" aria-label="December 18, 2026">18</button>
+                <button class="calendar-day"  aria-label="December 19, 2026">19</button>
+                <button class="calendar-day"  aria-label="December 20, 2026">20</button>
+                <button class="calendar-day"  aria-label="December 21, 2026">21</button>
+                <button class="calendar-day"  aria-label="December 22, 2026">22</button>
+                <button class="calendar-day" aria-current="date" aria-label="December 23, 2026">23</button>
+                <button class="calendar-day"  aria-label="December 24, 2026">24</button>
+                <button class="calendar-day" disabled aria-label="December 25, 2026">25</button>
+                <button class="calendar-day" disabled aria-label="December 26, 2026">26</button>
+                <button class="calendar-day"  aria-label="December 27, 2026">27</button>
+                <button class="calendar-day"  aria-label="December 28, 2026">28</button>
+                <button class="calendar-day"  aria-label="December 29, 2026">29</button>
+                <button class="calendar-day"  aria-label="December 30, 2026">30</button>
+                <button class="calendar-day"  aria-label="December 31, 2026">31</button>
+                <button class="calendar-day calendar-outside" tabindex="-1">1</button>
+                <button class="calendar-day calendar-outside" tabindex="-1">2</button>
+                <button class="calendar-day calendar-outside" tabindex="-1">3</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s-cell">
+          <div class="s-stage">
+            <div class="calendar">
+              <div class="calendar-header">
+                <span>December 2026</span>
+                <button class="btn btn-icon btn-sm" aria-label="Previous month"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+                <button class="btn btn-icon btn-sm" aria-label="Next month"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+              </div>
+              <div class="calendar-grid">
+                <span class="calendar-weekday" aria-hidden="true">Mo</span><span class="calendar-weekday" aria-hidden="true">Tu</span><span class="calendar-weekday" aria-hidden="true">We</span><span class="calendar-weekday" aria-hidden="true">Th</span><span class="calendar-weekday" aria-hidden="true">Fr</span><span class="calendar-weekday" aria-hidden="true">Sa</span><span class="calendar-weekday" aria-hidden="true">Su</span>
+                <button class="calendar-day calendar-outside" tabindex="-1">30</button>
+                <button class="calendar-day"  aria-label="December 1, 2026">1</button>
+                <button class="calendar-day"  aria-label="December 2, 2026">2</button>
+                <button class="calendar-day"  aria-label="December 3, 2026">3</button>
+                <button class="calendar-day"  aria-label="December 4, 2026">4</button>
+                <button class="calendar-day"  aria-label="December 5, 2026">5</button>
+                <button class="calendar-day"  aria-label="December 6, 2026">6</button>
+                <button class="calendar-day"  aria-label="December 7, 2026">7</button>
+                <button class="calendar-day"  aria-label="December 8, 2026">8</button>
+                <button class="calendar-day calendar-range-start" aria-selected="true" aria-label="December 9, 2026">9</button>
+                <button class="calendar-day calendar-range"  aria-label="December 10, 2026">10</button>
+                <button class="calendar-day calendar-range"  aria-label="December 11, 2026">11</button>
+                <button class="calendar-day calendar-range"  aria-label="December 12, 2026">12</button>
+                <button class="calendar-day calendar-range"  aria-label="December 13, 2026">13</button>
+                <button class="calendar-day calendar-range"  aria-label="December 14, 2026">14</button>
+                <button class="calendar-day calendar-range"  aria-label="December 15, 2026">15</button>
+                <button class="calendar-day calendar-range"  aria-label="December 16, 2026">16</button>
+                <button class="calendar-day calendar-range-end" aria-selected="true" aria-label="December 17, 2026">17</button>
+                <button class="calendar-day"  aria-label="December 18, 2026">18</button>
+                <button class="calendar-day"  aria-label="December 19, 2026">19</button>
+                <button class="calendar-day"  aria-label="December 20, 2026">20</button>
+                <button class="calendar-day"  aria-label="December 21, 2026">21</button>
+                <button class="calendar-day"  aria-label="December 22, 2026">22</button>
+                <button class="calendar-day" aria-current="date" aria-label="December 23, 2026">23</button>
+                <button class="calendar-day"  aria-label="December 24, 2026">24</button>
+                <button class="calendar-day"  aria-label="December 25, 2026">25</button>
+                <button class="calendar-day"  aria-label="December 26, 2026">26</button>
+                <button class="calendar-day"  aria-label="December 27, 2026">27</button>
+                <button class="calendar-day"  aria-label="December 28, 2026">28</button>
+                <button class="calendar-day"  aria-label="December 29, 2026">29</button>
+                <button class="calendar-day"  aria-label="December 30, 2026">30</button>
+                <button class="calendar-day"  aria-label="December 31, 2026">31</button>
+                <button class="calendar-day calendar-outside" tabindex="-1">1</button>
+                <button class="calendar-day calendar-outside" tabindex="-1">2</button>
+                <button class="calendar-day calendar-outside" tabindex="-1">3</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <!-- blocks:end -->
+
     <section class="s-index" aria-labelledby="all" data-reveal>
       <h2 class="s-voice" id="all">All components</h2>
       <ul>
@@ -461,6 +976,19 @@
         <li><a href="components/disclosure.html"><strong>Code</strong><span>Inline and block code in the system font.</span><small>.code</small></a></li>
         <li><a href="components/agent.html"><strong>Composer</strong><span>Textarea with a send button inside.</span><small>.composer</small></a></li>
         <li><a href="components/agent.html"><strong>Thread</strong><span>Messages, tool steps and replies.</span><small>.thread</small></a></li>
+        <li><a href="components/sidebar.html"><strong>Sidebar</strong><span>Workspace, search, groups, footer and rail.</span><small>.workspace .nav-group</small></a></li>
+        <li><a href="components/sidebar.html"><strong>Tree</strong><span>Folders that fold, files that open.</span><small>.tree</small></a></li>
+        <li><a href="components/cards.html"><strong>Metric</strong><span>A figure, a neutral delta and a spark.</span><small>.metric .metrics</small></a></li>
+        <li><a href="components/cards.html"><strong>Options</strong><span>Option cards on a 2px track.</span><small>.options</small></a></li>
+        <li><a href="components/toolbar.html"><strong>Toolbar</strong><span>Search, filter chips and views.</span><small>.toolbar .filter</small></a></li>
+        <li><a href="components/toolbar.html"><strong>Action bar</strong><span>Floats in while rows are selected.</span><small>.action-bar</small></a></li>
+        <li><a href="components/command.html"><strong>Command palette</strong><span>⌘K, filtering and a gliding highlight.</span><small>.command</small></a></li>
+        <li><a href="components/inspector.html"><strong>Inspector</strong><span>Properties and editable values.</span><small>.panel .props</small></a></li>
+        <li><a href="components/feed.html"><strong>Feed</strong><span>Events, comments, reactions and inbox rows.</span><small>.feed .comment</small></a></li>
+        <li><a href="components/board.html"><strong>Board</strong><span>Columns with cards you can drag.</span><small>.board</small></a></li>
+        <li><a href="components/forms.html"><strong>Form layout</strong><span>Sections, affixes, uploads and codes.</span><small>.form-section</small></a></li>
+        <li><a href="components/steps.html"><strong>Steps</strong><span>Stepper and onboarding checklist.</span><small>.stepper .checklist</small></a></li>
+        <li><a href="components/calendar.html"><strong>Calendar</strong><span>Month grid, today, ranges.</span><small>.calendar</small></a></li>
       </ul>
     </section>
   </main>
@@ -480,7 +1008,7 @@
       <button class="btn btn-primary" commandfor="demo-dialog" command="close" autofocus>Close</button>
     </div>
   </dialog>
-  <script src="plinth.js?v=30"></script>
-  <script src="site.js?v=30"></script>
+  <script src="plinth.js?v=31"></script>
+  <script src="site.js?v=31"></script>
 </body>
 </html>

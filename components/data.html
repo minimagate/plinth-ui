@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta property="og:title" content="Plinth UI">
-  <meta property="og:description" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 25 cascade layers, light and dark, no build step.">
-  <meta property="og:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=2">
+  <meta property="og:description" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 35 cascade layers, light and dark, no build step.">
+  <meta property="og:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=3">
   <meta property="og:image:width" content="2560">
   <meta property="og:image:height" content="1280">
-  <meta property="og:image:alt" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 25 cascade layers, light and dark, no build step.">
-  <meta name="twitter:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=2">
+  <meta property="og:image:alt" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 35 cascade layers, light and dark, no build step.">
+  <meta name="twitter:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=3">
   <meta name="twitter:card" content="summary_large_image">
   <title>Cards and tables · Plinth UI</title>
   <meta name="description" content="Plinth UI Cards and tables: one component family of a neutral CSS UI kit for AI agents. Live examples, a playground with an editable HTML snippet and a dark preview switch, the family's rules from AGENTS.md, and its exact CSS from plinth.css with a copy button.">
   <meta name="description" content="Cards and tables in Plinth UI: examples, playground, rules and CSS.">
-  <link rel="stylesheet" href="../plinth.css?v=30">
-  <link rel="stylesheet" href="../site.css?v=30">
+  <link rel="stylesheet" href="../plinth.css?v=31">
+  <link rel="stylesheet" href="../site.css?v=31">
   <script>
     const storedTheme = localStorage.getItem("plinth-theme")
     if (storedTheme === "light" || storedTheme === "dark") document.documentElement.dataset.theme = storedTheme
@@ -77,6 +77,17 @@
       <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+      <symbol id="i-updown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+      <symbol id="i-arrowdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+      <symbol id="i-command" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></symbol>
+      <symbol id="i-vdots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+      <symbol id="i-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
     </defs>
   </svg>
   <div class="s-topbar" data-intro>
@@ -92,9 +103,9 @@
   <footer class="s-foot">
     <p class="s-foot-note"><a href="../index.html">Plinth UI</a><a href="../components.html">Components</a><a href="../skills.html">Skills</a><a href="../plinth.css">plinth.css</a><a href="../AGENTS.md">AGENTS.md</a></p>
   </footer>
-  <script src="../plinth.js?v=30"></script>
-  <script src="../site/families.js?v=30"></script>
-  <script src="../site/family.js?v=30"></script>
-  <script src="../site.js?v=30"></script>
+  <script src="../plinth.js?v=31"></script>
+  <script src="../site/families.js?v=31"></script>
+  <script src="../site/family.js?v=31"></script>
+  <script src="../site.js?v=31"></script>
 </body>
 </html>

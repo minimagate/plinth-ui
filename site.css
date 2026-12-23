@@ -236,6 +236,32 @@ body {
   width: min(100%, 560px);
 }
 
+.s-stage > .s-fit-side {
+  width: min(100%, 256px);
+}
+
+.s-stage > .s-fit-option {
+  width: min(100%, 340px);
+}
+
+.s-stage > .s-fit-feed {
+  width: min(100%, 372px);
+}
+
+.s-stage > .sidebar {
+  position: relative;
+  height: 460px;
+  border-radius: var(--radius-card);
+}
+
+.s-stage > .sidebar:not(.sidebar-rail, [data-collapsed]) {
+  width: var(--w-sidebar);
+}
+
+.s-stage > .sidebar-rail {
+  height: 300px;
+}
+
 .s-tabs {
   display: flex;
   flex-direction: column;
@@ -409,7 +435,7 @@ body {
     max-width: 100%;
   }
 
-  & > :is(.field, .stack, .list, .nav, .card, .accordion, .disclosure, .code-block, .composer, .thread, .table-scroll, .progress, .popover, .alert) {
+  & > :is(.field, .stack, .list, .nav, .card, .accordion, .disclosure, .code-block, .composer, .thread, .table-scroll, .progress, .popover:not([popover]), .alert, .metrics, .board, .form, .command, .toolbar, .table, .stepper) {
     width: 100%;
   }
 }
@@ -467,7 +493,7 @@ body {
     max-width: 100%;
   }
 
-  & > :is(.field, .stack, .list, .nav, .card, .accordion, .disclosure, .code-block, .composer, .thread, .table-scroll, .progress, .popover, .alert, .dialog) {
+  & > :is(.field, .stack, .list, .nav, .card, .accordion, .disclosure, .code-block, .composer, .thread, .table-scroll, .progress, .popover:not([popover]), .alert, .dialog) {
     width: min(100%, 440px);
   }
 }

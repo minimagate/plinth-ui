@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta property="og:title" content="Plinth UI">
-  <meta property="og:description" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 25 cascade layers, light and dark, no build step.">
-  <meta property="og:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=2">
+  <meta property="og:description" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 35 cascade layers, light and dark, no build step.">
+  <meta property="og:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=3">
   <meta property="og:image:width" content="2560">
   <meta property="og:image:height" content="1280">
-  <meta property="og:image:alt" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 25 cascade layers, light and dark, no build step.">
-  <meta name="twitter:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=2">
+  <meta property="og:image:alt" content="An HTML and CSS kit for agents that build interfaces. One stylesheet, 35 cascade layers, light and dark, no build step.">
+  <meta name="twitter:image" content="https://minimagate.github.io/plinth-ui/site/cover/cover.png?v=3">
   <meta name="twitter:card" content="summary_large_image">
   <title>Plinth UI</title>
-  <meta name="description" content="Plinth UI, an HTML and CSS kit for AI agents that build interfaces: one stylesheet in 25 cascade layers, system font, light and dark through light-dark(), no build step. A single centered column: an ink title with a grey second line, two paragraphs listing what ships, and links to plinth.css, plinth.js, AGENTS.md, the skills and the components. Also known as a design system or component library.">
-  <meta name="description" content="An HTML and CSS kit for agents: one stylesheet, 25 cascade layers, light and dark, no build step.">
-  <link rel="stylesheet" href="plinth.css?v=30">
-  <link rel="stylesheet" href="site.css?v=30">
+  <meta name="description" content="Plinth UI, an HTML and CSS kit for AI agents that build interfaces: one stylesheet in 35 cascade layers, system font, light and dark through light-dark(), no build step. A single centered column: an ink title with a grey second line, two paragraphs listing what ships, and links to plinth.css, plinth.js, AGENTS.md, the skills and the components. Also known as a design system or component library.">
+  <meta name="description" content="An HTML and CSS kit for agents: one stylesheet, 35 cascade layers, light and dark, no build step.">
+  <link rel="stylesheet" href="plinth.css?v=31">
+  <link rel="stylesheet" href="site.css?v=31">
   <script>
     const storedTheme = localStorage.getItem("plinth-theme")
     if (storedTheme === "light" || storedTheme === "dark") document.documentElement.dataset.theme = storedTheme
@@ -25,13 +25,13 @@
 <body>
   <main class="s-home">
     <h1 class="s-voice" data-intro style="--d: 60ms">An HTML and CSS kit<br>for agents that build <span data-scramble data-scramble-delay="140">interfaces</span></h1>
-    <p class="s-voice s-voice-quiet" data-intro style="--d: 180ms">One stylesheet, 25 cascade layers,<br>light and dark, no build step.</p>
+    <p class="s-voice s-voice-quiet" data-intro style="--d: 180ms">One stylesheet, 35 cascade layers,<br>light and dark, no build step.</p>
     <div class="s-home-copy">
-      <p data-intro style="--d: 320ms"><a href="plinth.css">plinth.css</a> is 10 KB gzipped: tokens, layout primitives and 22 component families, each in its own <code>@layer</code>. Colours are <code>light-dark()</code> pairs, controls are 28px tall, and nothing has a border.</p>
-      <p data-intro style="--d: 400ms"><a href="plinth.js">plinth.js</a> adds menus, indicators and toasts in 3 KB. Agents read the rules in <a href="AGENTS.md">AGENTS.md</a> or load the <a href="skills.html">skills</a>. Every family is in the <a href="components.html">components</a>.</p>
+      <p data-intro style="--d: 320ms"><a href="plinth.css">plinth.css</a> is 17 KB gzipped: tokens, layout primitives, 22 component families and 10 blocks, from sidebars and command palettes to boards and inspectors, each in its own <code>@layer</code>. Colours are <code>light-dark()</code> pairs, controls are 28px tall, and nothing has a border.</p>
+      <p data-intro style="--d: 400ms"><a href="plinth.js">plinth.js</a> adds menus, indicators, ⌘K, selection, sorting and drag and drop in 8 KB. Agents read the rules in <a href="AGENTS.md">AGENTS.md</a> or load the <a href="skills.html">skills</a>. Every family is in the <a href="components.html">components</a>.</p>
     </div>
   </main>
-  <script src="plinth.js?v=30"></script>
-  <script src="site.js?v=30"></script>
+  <script src="plinth.js?v=31"></script>
+  <script src="site.js?v=31"></script>
 </body>
 </html>

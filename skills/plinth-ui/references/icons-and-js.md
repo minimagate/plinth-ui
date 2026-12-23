@@ -12,7 +12,7 @@ Files: `arrow-down` `arrow-left` `arrow-right` `arrow-up` `bell` `calendar` `che
 
 ## plinth.js
 
-Optional, no dependencies, about 280 lines. It only reacts to markup:
+Optional, no dependencies, about 690 lines. It only reacts to markup:
 
 | Markup | Behaviour |
 |---|---|
@@ -22,6 +22,13 @@ Optional, no dependencies, about 280 lines. It only reacts to markup:
 | `.menu[popover]`, `.popover[popover]` opened by `popovertarget` or `commandfor` | anchored under the trigger, flipping when out of room. |
 | `data-contextmenu="menu-id"` | right-click opens that `.menu` at the pointer. |
 | `<dialog closedby="any">`, `commandfor`/`command` | fallbacks where the browser lacks them. |
+| `dialog.command[data-hotkey="k"]`, `.command` | ⌘K or Ctrl K opens it; typing filters `.command-item` by text, `data-keywords` and group; ↑/↓/Home/End and the pointer move a gliding highlight; Enter runs the item. |
+| `[data-sidebar-toggle]` | collapses the closest `.sidebar` (or the one whose id it names) to the rail, with a view transition. |
+| `[data-selection="bar-id"]` with `.check[data-select]` and `.check[data-select-all]` | shows the `.action-bar` while rows are checked, keeps select-all and `[data-selection-count]` in sync; `[data-selection-clear]` clears. |
+| `th > button.sort` | sorts the table body by that column (numbers and sizes in `.num` columns) and animates the rows into place. |
+| `.board-card` | draggable between `.board-list`s, Alt + arrows on the keyboard; counts update; fires `plinth:move`. |
+| `.code-input > input` | one character per box, Backspace and arrows move, paste fills all; fires `plinth:complete`. |
+| `.dropzone`, `.filter-remove`, `.reaction[aria-pressed]`, `.calendar[data-select]` | drag-over state; chip fades out and the rest slide over; reaction toggles its count; day selection with `plinth:date`. |
 
 API: `Plinth.toast("Saved", { action: "Undo", onAction, duration: 4000 })` returns a dismiss function; `Plinth.refresh()` re-scans after you insert segmented controls, tabs or sliders.
 

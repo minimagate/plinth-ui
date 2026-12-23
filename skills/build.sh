@@ -18,7 +18,8 @@ split "## Rules" "## Tokens" > "$ui/references/rules.md"
 { split "## Tokens" "## Spacing and layout"; split "## Motion" "## Icons"; } > "$ui/references/tokens.md"
 split "## Spacing and layout" "## Motion" > "$ui/references/layout.md"
 { split "## Icons" "## Components"; } > "$ui/references/icons-and-js.md"
-split "## Components" "" > "$ui/references/components.md"
+split "## Components" "## Blocks" > "$ui/references/components.md"
+split "## Blocks" "" > "$ui/references/blocks.md"
 rm -f plinth-skills.zip
 zip -qr plinth-skills.zip plinth-ui plinth-orchestrate plinth-review -x '*.DS_Store'
 echo "built plinth-skills.zip"
