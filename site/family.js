@@ -256,17 +256,6 @@
     })
     preview.append(cell)
   })
-  const cells = [...preview.children]
-  const spans = family.examples.map((example) => (example.wide ? 2 : 1))
-  let column = 0
-  spans.forEach((span, n) => {
-    if (column + span > 3 && n > 0) {
-      cells[n - 1].style.setProperty("--fill", String(spans[n - 1] + 3 - column))
-      column = 0
-    }
-    column = (column + span) % 3
-  })
-  if (column) cells.at(-1).style.setProperty("--fill", String(spans.at(-1) + 3 - column))
   main.append(preview)
 
   const bench = document.createElement("div")
