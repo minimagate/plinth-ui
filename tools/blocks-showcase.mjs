@@ -28,7 +28,7 @@ const articles = Object.entries(picks).map(([slug, labels]) => {
     const example = family.examples.find((e) => e.label === label)
     const html = example.html.replace(/id="demo-command"/g, 'id="show-command"').replace(/commandfor="demo-command"/g, 'commandfor="show-command"')
     return `        <div class="s-cell${example.wide ? " s-span-2" : ""}">
-          <div class="s-stage">
+          <div class="s-stage${example.fit ? " s-stage-fit" : ""}">
 ${indent(html, "            ")}
           </div>
         </div>`

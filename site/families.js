@@ -54,6 +54,7 @@ window.FAMILIES = [
       },
       {
         label: "Group and row",
+        fit: true,
         html: `<div class="stack">
   <div class="btn-group">
     <button class="btn btn-icon" aria-label="Previous">${I("left")}</button>
@@ -144,6 +145,7 @@ window.FAMILIES = [
     examples: [
       {
         label: "Checkbox",
+        fit: true,
         html: `<div class="stack stack-tight">
   <label class="choice"><input class="check" type="checkbox" checked> Notify me</label>
   <label class="choice"><input class="check" type="checkbox"> Weekly digest</label>
@@ -152,6 +154,7 @@ window.FAMILIES = [
       },
       {
         label: "Radio",
+        fit: true,
         html: `<div class="stack stack-tight">
   <label class="choice"><input class="radio" type="radio" name="state" checked> Draft</label>
   <label class="choice"><input class="radio" type="radio" name="state"> Published</label>
@@ -160,6 +163,7 @@ window.FAMILIES = [
       },
       {
         label: "Switch",
+        fit: true,
         html: `<div class="stack stack-tight">
   <label class="choice"><input class="switch" type="checkbox" role="switch" checked> Auto-save</label>
   <label class="choice"><input class="switch" type="checkbox" role="switch"> Public link</label>
@@ -167,6 +171,7 @@ window.FAMILIES = [
       },
       {
         label: "Disabled",
+        fit: true,
         html: `<div class="stack stack-tight">
   <label class="choice"><input class="check" type="checkbox" checked disabled> Locked on</label>
   <label class="choice"><input class="radio" type="radio" disabled> Unavailable</label>
@@ -220,7 +225,6 @@ window.FAMILIES = [
       },
       {
         label: "Tabs with panels",
-        wide: true,
         html: `<div class="stack">
   <div class="tabs" role="tablist" aria-label="Project">
     <button class="tab" role="tab" aria-selected="true" aria-controls="p-overview">Overview</button>
@@ -510,6 +514,7 @@ window.FAMILIES = [
       },
       {
         label: "Toast",
+        fit: true,
         html: `<div class="stack">
   <div class="toast">Saved <button class="btn btn-text">Undo</button></div>
   <button class="btn" onclick="Plinth.toast('Changes saved', { action: 'Undo' })">Show a toast</button>
@@ -550,6 +555,7 @@ window.FAMILIES = [
       },
       {
         label: "Spinner and typing",
+        fit: true,
         html: `<div class="stack">
   <div class="cluster"><span class="spinner"></span><span class="meta">Loading</span></div>
   <span class="typing"><span></span></span>
@@ -1090,6 +1096,7 @@ window.FAMILIES.push(
       },
       {
         label: "Filters",
+        fit: true,
         html: `<div class="filters">
   <span class="filter">${I("calendar")}<span>Updated</span><button class="filter-value">Last 7 days</button><button class="filter-remove" aria-label="Remove date filter">${I("x")}</button></span>
   <span class="filter"><span>Label</span><span>is</span><button class="filter-value">urgent</button><button class="filter-remove" aria-label="Remove label filter">${I("x")}</button></span>
@@ -1106,7 +1113,7 @@ window.FAMILIES.push(
     layers: ["blocks.command"],
     leads: ["Command palette"],
     guide: {
-      sizes: [["Palette", "560 wide, radius 16, 12% from the top"], ["Search", "48 tall, 14 text, hairline below"], ["List", "padding 8, items 36 at radius 8 (16 − 8)"], ["Group label", "12 at 450"], ["Footer", "40 tall, 12 hints with keys"], ["Trigger", "28, key inset 4 at radius 3"]],
+      sizes: [["Palette", "560 wide, radius 10 like a menu, 12% from the top"], ["Search", "40 tall, 14 text, hairline below"], ["List", "padding 4, items 28 at radius 6 (10 − 4), as in a menu"], ["Group label", "12 at 450, as a menu label"], ["Footer", "28 tall, 12 hints with keys"], ["Trigger", "28, key inset 4 at radius 3"]],
       do: ["Open it with `data-hotkey=\"k\"` on a `dialog.command`: ⌘K and Ctrl K.", "Group results under short labels: Suggestions, Pages, Actions.", "Add synonyms with `data-keywords` so search finds them.", "Show the shortcut of an action as a quiet `.kbd`.", "Keep an empty state that repeats the query back."],
       dont: ["No more than about eight results per group.", "No icons that repeat the label.", "No second search field on the page that does the same thing."],
       rules: [3, 4, 10, 11],
@@ -1444,6 +1451,7 @@ window.FAMILIES.push(
       },
       {
         label: "Vertical",
+        fit: true,
         html: `<ol class="stepper stepper-vertical s-fit-feed" aria-label="Import">
   <li class="stepper-item"><span class="stepper-text">Connect source<small>Google Drive, 214 files found</small></span></li>
   <li class="stepper-item" aria-current="step"><span class="stepper-text">Map fields<small>Match columns to properties</small></span></li>

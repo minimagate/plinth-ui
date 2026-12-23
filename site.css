@@ -208,7 +208,7 @@ body {
   gap: var(--space-5);
   min-width: 0;
   min-height: 240px;
-  padding: 44px 24px 32px;
+  padding: 44px 24px;
   border-radius: var(--site-radius);
   background: var(--site-surface);
 }
@@ -438,6 +438,10 @@ body {
   & > :is(.field, .stack, .list, .nav, .card, .accordion, .disclosure, .code-block, .composer, .thread, .table-scroll, .progress, .popover:not([popover]), .alert, .metrics, .board, .form, .command, .toolbar, .table, .stepper) {
     width: 100%;
   }
+}
+
+.s-stage.s-stage-fit > :not(dialog, [popover]) {
+  width: max-content;
 }
 
 .s-span-2 > .s-stage {
@@ -869,7 +873,7 @@ body {
 
   .s-cell {
     min-height: 180px;
-    padding: 44px 16px 28px;
+    padding: 44px 16px;
   }
 
   .s-index {

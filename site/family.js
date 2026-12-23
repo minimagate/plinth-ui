@@ -248,7 +248,7 @@
   family.examples.forEach((example, n) => {
     const cell = document.createElement("div")
     cell.className = `s-cell s-example${example.wide ? " s-span-2" : ""}`
-    cell.innerHTML = `<span class="s-cell-label">${escape(example.label)}</span><button class="btn btn-sm btn-ghost s-try" type="button">Try it</button><div class="s-stage">${example.html}</div>`
+    cell.innerHTML = `<span class="s-cell-label">${escape(example.label)}</span><button class="btn btn-sm btn-ghost s-try" type="button">Try it</button><div class="s-stage${example.fit ? " s-stage-fit" : ""}">${example.html}</div>`
     cell.querySelectorAll("[data-indeterminate]").forEach((input) => (input.indeterminate = true))
     cell.querySelector(".s-try").addEventListener("click", () => {
       load(n)

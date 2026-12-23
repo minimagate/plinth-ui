@@ -762,18 +762,18 @@
     }
 
     &:hover:not(:disabled) {
-      background: var(--fill-2);
+      background-color: var(--fill-2);
     }
 
     &:focus,
     &:focus-visible {
       outline: none;
-      background: var(--fill-2);
+      background-color: var(--fill-2);
       box-shadow: 0 0 0 3px var(--ring);
     }
 
     &[aria-invalid="true"] {
-      background: var(--red-soft);
+      background-color: var(--red-soft);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 16%, transparent);
     }
   }
@@ -794,7 +794,7 @@
 
   select.input {
     appearance: none;
-    padding-left: 10px;
+    padding-left: var(--space-5);
     padding-right: var(--space-9);
     font-weight: var(--weight-medium);
     cursor: pointer;
@@ -2306,12 +2306,12 @@
   .tooltip {
     display: inline-block;
     width: fit-content;
-    padding: var(--space-3) 10px;
-    border-radius: var(--radius-card);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-ctl);
     background: var(--raised);
     color: var(--ink);
     font-size: var(--text-caption);
-    line-height: var(--leading-meta);
+    line-height: var(--leading-caption);
     white-space: nowrap;
     box-shadow: var(--shadow-overlay);
   }
@@ -3864,7 +3864,7 @@
 
   .command {
     --surface: var(--overlay);
-    --command-pad: var(--space-4);
+    --command-pad: var(--space-2);
     display: flex;
     flex-direction: column;
     width: calc(100% - 2 * var(--space-6));
@@ -3873,7 +3873,7 @@
     padding: 0;
     overflow: hidden;
     border: 0;
-    border-radius: var(--radius-frame);
+    border-radius: var(--radius-card);
     background: var(--overlay);
     color: var(--ink);
     box-shadow: var(--shadow-overlay);
@@ -3938,8 +3938,8 @@
     flex: none;
     align-items: center;
     gap: var(--space-4);
-    height: 48px;
-    padding: 0 var(--space-6);
+    height: var(--h-row);
+    padding: 0 var(--space-5);
     box-shadow: inset 0 -1px var(--line);
 
     & > svg {
@@ -3985,7 +3985,7 @@
     z-index: -1;
     height: var(--highlight-h, 0);
     translate: 0 var(--highlight-y, 0);
-    border-radius: calc(var(--radius-frame) - var(--command-pad));
+    border-radius: calc(var(--radius-card) - var(--command-pad));
     background: var(--fill-2);
     pointer-events: none;
     transition: translate var(--dur-slow) var(--ease-spring), height var(--dur) var(--ease), opacity var(--dur-fast) var(--ease);
@@ -4001,7 +4001,7 @@
   }
 
   .command-group + .command-group {
-    margin-top: var(--space-2);
+    margin-top: var(--space-1);
   }
 
   .command-label {
@@ -4015,12 +4015,12 @@
   .command-item {
     display: flex;
     align-items: center;
-    gap: var(--space-5);
+    gap: var(--space-4);
     width: 100%;
     min-width: 0;
-    padding: var(--space-4);
+    padding: var(--space-2) var(--space-4);
     border: 0;
-    border-radius: calc(var(--radius-frame) - var(--command-pad));
+    border-radius: calc(var(--radius-card) - var(--command-pad));
     background: transparent;
     color: var(--ink);
     font-size: var(--text-label);
@@ -4064,21 +4064,26 @@
 
     & > .command-meta {
       flex: none;
+      margin-left: var(--space-6);
       font-size: var(--text-caption);
+      line-height: var(--leading-caption);
       color: var(--ink-3);
     }
 
     & > .kbd {
-      background: none;
-      padding: 0;
       min-width: 0;
+      height: auto;
+      margin-left: var(--space-6);
+      padding: 0;
+      background: none;
       color: var(--ink-3);
+      font-size: var(--text-caption);
       font-weight: var(--weight-regular);
     }
   }
 
   .command-empty {
-    padding: var(--space-8) var(--space-6);
+    padding: var(--space-8) var(--space-5);
     color: var(--ink-3);
     font-size: var(--text-meta);
     line-height: var(--leading-meta);
@@ -4089,9 +4094,9 @@
     display: flex;
     flex: none;
     align-items: center;
-    gap: var(--space-6);
-    height: var(--h-row);
-    padding: 0 var(--space-6);
+    gap: var(--space-5);
+    height: var(--h-ctl);
+    padding: 0 var(--space-5);
     box-shadow: inset 0 1px var(--line);
     color: var(--ink-3);
     font-size: var(--text-caption);
@@ -4107,10 +4112,16 @@
       margin-left: auto;
     }
 
+    & > span {
+      gap: var(--space-2);
+    }
+
     & .kbd {
-      min-width: 18px;
-      height: 18px;
-      padding: 0 var(--space-2);
+      min-width: 16px;
+      height: 16px;
+      padding: 0 var(--space-1);
+      border-radius: calc(var(--radius-key) - 1px);
+      font-size: var(--text-caption);
     }
   }
 }
