@@ -10,8 +10,8 @@
   <title>Skills · Plinth UI</title>
   <meta name="description" content="Plinth UI skills: three downloadable agent skills for building with the Plinth UI kit. plinth-ui builds screens, plinth-orchestrate leads a multi-agent build, plinth-review audits a page against the rules. One zip download and a short install note.">
   <meta name="description" content="Three agent skills for Plinth UI, in one download.">
-  <link rel="stylesheet" href="plinth.css?v=21">
-  <link rel="stylesheet" href="site.css?v=21">
+  <link rel="stylesheet" href="plinth.css?v=22">
+  <link rel="stylesheet" href="site.css?v=22">
   <script>
     const storedTheme = localStorage.getItem("plinth-theme")
     if (storedTheme === "light" || storedTheme === "dark") document.documentElement.dataset.theme = storedTheme
@@ -32,23 +32,23 @@
       <h1 class="s-voice" data-intro>Three agent <span data-scramble data-scramble-delay="100">skills</span><br>for building with Plinth</h1>
       <p class="s-voice s-voice-quiet" data-intro style="--d: 120ms">Build, orchestrate, review.<br>One zip, Agent Skills format.</p>
       <div class="s-download" data-intro style="--d: 240ms">
-        <a class="btn btn-primary" href="skills/plinth-skills.zip" download data-cursor="60 KB zip">Download plinth-skills.zip</a>
+        <a class="btn btn-primary" href="skills/plinth-skills.zip" download>Download plinth-skills.zip</a>
         <span>plinth-ui bundles plinth.css, plinth.js, 68 icons and the rules.</span>
       </div>
     </header>
 
     <section class="s-skills" aria-label="Skills" data-reveal>
-      <a class="s-skill" href="skills/plinth-ui/SKILL.md" data-cursor="Read SKILL.md">
+      <a class="s-skill" href="skills/plinth-ui/SKILL.md">
         <span class="s-skill-no">01</span>
         <h2 class="s-skill-name">plinth-ui</h2>
         <p>Builds or restyles any page, app screen, dashboard, form or agent chat with Plinth. Copies the kit into the project and applies the rules: no borders, nested radius = outer − inset, 12–14px text, colour for status only.</p>
       </a>
-      <a class="s-skill" href="skills/plinth-orchestrate/SKILL.md" data-cursor="Read SKILL.md">
+      <a class="s-skill" href="skills/plinth-orchestrate/SKILL.md">
         <span class="s-skill-no">02</span>
         <h2 class="s-skill-name">plinth-orchestrate</h2>
         <p>Leads a multi-agent build. Splits pages and components across subagents, writes their briefs, assigns file ownership, then reviews and verifies their work in a browser.</p>
       </a>
-      <a class="s-skill" href="skills/plinth-review/SKILL.md" data-cursor="Read SKILL.md">
+      <a class="s-skill" href="skills/plinth-review/SKILL.md">
         <span class="s-skill-no">03</span>
         <h2 class="s-skill-name">plinth-review</h2>
         <p>Audits a page, component or diff against the 12 rules with grep checks and light, dark and 390px screenshots. Reports each violation with its fix. Read-only unless asked to repair.</p>
@@ -77,7 +77,7 @@ unzip plinth-skills.zip -d .claude/skills</pre>
   <footer class="s-foot">
     <p class="s-foot-note"><a href="./">Plinth UI</a><a href="components.html">Components</a><a href="plinth.css">plinth.css</a><a href="AGENTS.md">AGENTS.md</a></p>
   </footer>
-  <script src="plinth.js?v=21"></script>
-  <script src="site.js?v=21"></script>
+  <script src="plinth.js?v=22"></script>
+  <script src="site.js?v=22"></script>
 </body>
 </html>

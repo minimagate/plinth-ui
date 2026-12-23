@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
-const v = process.argv[2] || "21"
+const v = process.argv[2] || "22"
 const icons = {
   x: "x", down: "chevron-down", right: "chevron-right", left: "chevron-left", edit: "pencil", copy: "copy", bolt: "zap",
   trash: "trash-2", table: "table", gear: "settings", dots: "ellipsis", play: "play", search: "search", warn: "triangle-alert",

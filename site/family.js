@@ -35,7 +35,6 @@
     button.className = "btn btn-icon btn-sm"
     button.type = "button"
     button.setAttribute("aria-label", "Copy")
-    button.dataset.cursor = "Copy"
     button.innerHTML = '<svg><use href="#i-copy"/></svg>'
     button.addEventListener("click", async () => {
       try {
@@ -249,7 +248,6 @@
   family.examples.forEach((example, n) => {
     const cell = document.createElement("div")
     cell.className = `s-cell s-example${example.wide ? " s-span-2" : ""}`
-    cell.dataset.cursor = "Try it"
     cell.innerHTML = `<span class="s-cell-label">${escape(example.label)}</span><div class="s-stage">${example.html}</div>`
     cell.querySelectorAll("[data-indeterminate]").forEach((input) => (input.indeterminate = true))
     cell.addEventListener("click", (event) => {

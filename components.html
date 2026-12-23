@@ -10,8 +10,8 @@
   <title>Components · Plinth UI</title>
   <meta name="description" content="Plinth UI components: every component of an HTML and CSS kit for AI agents, rendered live, one row per component: dialog, menu, buttons, fields, choices, segmented tabs, status, card, table, navigation, feedback, progress and an agent thread. Then a full list linking to one page per component family. Light and dark.">
   <meta name="description" content="Every Plinth UI component, rendered with plinth.css and plinth.js.">
-  <link rel="stylesheet" href="plinth.css?v=21">
-  <link rel="stylesheet" href="site.css?v=21">
+  <link rel="stylesheet" href="plinth.css?v=22">
+  <link rel="stylesheet" href="site.css?v=22">
   <script>
     const storedTheme = localStorage.getItem("plinth-theme")
     if (storedTheme === "light" || storedTheme === "dark") document.documentElement.dataset.theme = storedTheme
@@ -112,7 +112,7 @@
           <div class="s-show-name"><h2>Dialog</h2></div>
           <div class="s-show-about"><p>Native dialog, 16px radius, 20px padding. Esc or a click outside closes it.</p><a class="s-chip" href="components/overlays.html">Code and playground</a></div>
         </header>
-        <div class="s-cell s-span-2" data-cursor="Static preview">
+        <div class="s-cell s-span-2">
           <div class="dialog" role="presentation">
             <button class="btn btn-icon btn-sm dialog-close" aria-label="Close" tabindex="-1"><svg><use href="#i-x"/></svg></button>
             <h3 class="dialog-title">Delete file?</h3>
@@ -123,7 +123,7 @@
             </div>
           </div>
         </div>
-        <div class="s-cell" data-cursor="Opens a native dialog">
+        <div class="s-cell">
           <button class="btn btn-primary" commandfor="demo-dialog" command="show-modal">Open dialog</button>
         </div>
       </article>
@@ -133,7 +133,7 @@
           <div class="s-show-name"><h2>Menu</h2></div>
           <div class="s-show-about"><p>A popover anchored to its trigger: 10px radius, 4px padding, 6px items.</p><a class="s-chip" href="components/overlays.html">Code and playground</a></div>
         </header>
-        <div class="s-cell" data-cursor="Click Actions">
+        <div class="s-cell">
           <button class="btn" popovertarget="demo-menu">Actions<svg><use href="#i-down"/></svg></button>
           <div class="menu" id="demo-menu" popover role="menu" aria-label="File">
             <div class="menu-label">File</div>
@@ -144,7 +144,7 @@
             <button class="menu-item menu-item-danger" role="menuitem"><svg><use href="#i-trash"/></svg><span>Delete</span></button>
           </div>
         </div>
-        <div class="s-cell s-span-2" data-cursor="Hover the items">
+        <div class="s-cell s-span-2">
           <div class="menu" role="menu" aria-label="Project">
             <div class="menu-label">Project</div>
             <button class="menu-item" role="menuitem"><svg><use href="#i-table"/></svg><span>Open</span><span class="kbd">⏎</span></button>
@@ -159,13 +159,13 @@
           <div class="s-show-name"><h2>Button</h2></div>
           <div class="s-show-about"><p>28px tall, 7px radius. Ink fill for the primary action, grey fills for the rest, red for danger.</p><a class="s-chip" href="components/buttons.html">Code and playground</a></div>
         </header>
-        <div class="s-cell" data-cursor="Primary and secondary">
+        <div class="s-cell">
           <div class="cluster"><button class="btn">Secondary</button><button class="btn btn-primary">Save</button></div>
         </div>
-        <div class="s-cell" data-cursor="Ghost, text, danger">
+        <div class="s-cell">
           <div class="cluster"><button class="btn btn-ghost">Ghost</button><button class="btn btn-text">Cancel</button><button class="btn btn-danger">Delete</button></div>
         </div>
-        <div class="s-cell" data-cursor="Click Upload">
+        <div class="s-cell">
           <div class="cluster">
             <button class="btn btn-sm">Small</button>
             <button class="btn btn-icon" aria-label="More"><svg><use href="#i-dots"/></svg></button>
@@ -179,17 +179,17 @@
           <div class="s-show-name"><h2>Field</h2></div>
           <div class="s-show-about"><p>28px inputs on a grey fill, no border. Label, hint, error, search and select.</p><a class="s-chip" href="components/fields.html">Code and playground</a></div>
         </header>
-        <div class="s-cell" data-cursor="Type here">
+        <div class="s-cell">
           <label class="field s-fit">
             <span class="field-label">Name</span>
             <input class="input" placeholder="Atlas redesign">
             <span class="field-hint">Shown to your team.</span>
           </label>
         </div>
-        <div class="s-cell" data-cursor="Search">
+        <div class="s-cell">
           <div class="input-group s-fit"><svg><use href="#i-search"/></svg><input class="input" placeholder="Search" aria-label="Search"><span class="kbd">⌘K</span></div>
         </div>
-        <div class="s-cell" data-cursor="Error and select">
+        <div class="s-cell">
           <div class="stack stack-tight s-fit">
             <label class="field">
               <span class="field-label">Email</span>
@@ -206,19 +206,19 @@
           <div class="s-show-name"><h2>Choice</h2></div>
           <div class="s-show-about"><p>16px checkbox and radio, 34 × 20 switch. Grey when off, ink when on.</p><a class="s-chip" href="components/choices.html">Code and playground</a></div>
         </header>
-        <div class="s-cell" data-cursor="Toggle">
+        <div class="s-cell">
           <div class="stack stack-tight">
             <label class="choice"><input class="check" type="checkbox" checked> Notify me</label>
             <label class="choice"><input class="check" type="checkbox"> Weekly digest</label>
           </div>
         </div>
-        <div class="s-cell" data-cursor="Pick one">
+        <div class="s-cell">
           <div class="stack stack-tight">
             <label class="choice"><input class="radio" type="radio" name="state" checked> Draft</label>
             <label class="choice"><input class="radio" type="radio" name="state"> Published</label>
           </div>
         </div>
-        <div class="s-cell" data-cursor="Switch">
+        <div class="s-cell">
           <div class="stack stack-tight">
             <label class="choice"><input class="switch" type="checkbox" role="switch" checked> Auto-save</label>
             <label class="choice"><input class="switch" type="checkbox" role="switch"> Public link</label>
@@ -231,7 +231,7 @@
           <div class="s-show-name"><h2>Segmented</h2></div>
           <div class="s-show-about"><p>A 10px track with 2px padding, so segments use an 8px radius. plinth.js slides the indicator.</p><a class="s-chip" href="components/tabs.html">Code and playground</a></div>
         </header>
-        <div class="s-cell s-span-2" data-cursor="Switch tabs">
+        <div class="s-cell s-span-2">
           <div class="s-tabs s-fit-wide">
             <div class="segmented" role="tablist" aria-label="Project">
               <button class="segment" role="tab" aria-selected="true" aria-controls="tab-files">Files <span class="count">24</span></button>
@@ -252,7 +252,7 @@
             </div>
           </div>
         </div>
-        <div class="s-cell" data-cursor="Range">
+        <div class="s-cell">
           <div class="segmented">
             <label class="segment"><input type="radio" name="range" checked>Day</label>
             <label class="segment"><input type="radio" name="range">Week</label>
@@ -266,7 +266,7 @@
           <div class="s-show-name"><h2>Status</h2></div>
           <div class="s-show-about"><p>Green, orange and red mark done, waiting and failed, each with a text label.</p><a class="s-chip" href="components/status.html">Code and playground</a></div>
         </header>
-        <div class="s-cell" data-cursor="Badges">
+        <div class="s-cell">
           <div class="cluster">
             <span class="badge tone-green">Done</span>
             <span class="badge tone-orange">Waiting</span>
@@ -274,7 +274,7 @@
             <span class="badge tone-live">Running</span>
           </div>
         </div>
-        <div class="s-cell" data-cursor="Tags and keys">
+        <div class="s-cell">
           <div class="cluster">
             <span class="tag">pdf</span>
             <span class="tag tone-green">+12%</span>
@@ -282,7 +282,7 @@
             <span class="kbd">⌘K</span>
           </div>
         </div>
-        <div class="s-cell" data-cursor="Avatars">
+        <div class="s-cell">
           <div class="cluster">
             <span class="avatar-stack"><span class="avatar">AO</span><span class="avatar">LN</span><span class="avatar">KT</span></span>
             <span class="avatar avatar-sm">JR</span>
@@ -295,7 +295,7 @@
           <div class="s-show-name"><h2>Card</h2></div>
           <div class="s-show-about"><p>A grey surface with a 44px header row and 12px body padding.</p><a class="s-chip" href="components/data.html">Code and playground</a></div>
         </header>
-        <div class="s-cell s-span-2" data-cursor="Card">
+        <div class="s-cell s-span-2">
           <div class="card s-fit-wide">
             <div class="card-header"><span class="card-title">Atlas</span><span class="badge tone-green">Active</span></div>
             <div class="card-body list">
@@ -305,7 +305,7 @@
             </div>
           </div>
         </div>
-        <div class="s-cell" data-cursor="Stats">
+        <div class="s-cell">
           <div class="s-stats">
             <div class="stat"><strong>99.9%</strong><span>Uptime this month</span></div>
             <div class="stat"><strong>1,284</strong><span>Active members</span></div>
@@ -318,7 +318,7 @@
           <div class="s-show-name"><h2>Table</h2></div>
           <div class="s-show-about"><p>Hairlines between rows, a 36px head, numbers right-aligned in tabular figures.</p><a class="s-chip" href="components/data.html">Code and playground</a></div>
         </header>
-        <div class="s-cell s-span-3" data-cursor="Table">
+        <div class="s-cell s-span-3">
           <div class="table-scroll s-fit-wide">
             <table class="table">
               <thead><tr><th>Member</th><th>Role</th><th>Status</th><th class="num">Projects</th><th class="num">Storage</th></tr></thead>
@@ -337,14 +337,14 @@
           <div class="s-show-name"><h2>Navigation</h2></div>
           <div class="s-show-about"><p>Sidebar items with <code>aria-current</code> on the active one, and an empty state with one action.</p><a class="s-chip" href="components/navigation.html">Code and playground</a></div>
         </header>
-        <div class="s-cell" data-cursor="Navigate">
+        <div class="s-cell">
           <nav class="nav s-fit" aria-label="Demo" data-nav>
             <a class="nav-item" href="#projects" aria-current="page"><svg><use href="#i-folder"/></svg><span>Projects</span><span class="count">24</span></a>
             <a class="nav-item" href="#files"><svg><use href="#i-file"/></svg><span>Files</span><span class="count">8</span></a>
             <a class="nav-item" href="#settings"><svg><use href="#i-gear"/></svg><span>Settings</span></a>
           </nav>
         </div>
-        <div class="s-cell s-span-2" data-cursor="Empty state">
+        <div class="s-cell s-span-2">
           <div class="empty">
             <strong>No files yet</strong>
             <p>Files uploaded to Atlas appear here.</p>
@@ -358,16 +358,16 @@
           <div class="s-show-name"><h2>Feedback</h2></div>
           <div class="s-show-about"><p>Tooltips after 400ms, a toast with one action, inline alerts tinted by status.</p><a class="s-chip" href="components/feedback.html">Code and playground</a></div>
         </header>
-        <div class="s-cell" data-cursor="Hover a button">
+        <div class="s-cell">
           <div class="cluster">
             <button class="btn" data-tip="Members only">Visibility</button>
             <button class="btn btn-icon" aria-label="Copy" data-tip="Copy link"><svg><use href="#i-copy"/></svg></button>
           </div>
         </div>
-        <div class="s-cell" data-cursor="Click Save">
+        <div class="s-cell">
           <button class="btn btn-primary" data-toast="Changes saved">Save</button>
         </div>
-        <div class="s-cell" data-cursor="Alerts">
+        <div class="s-cell">
           <div class="stack stack-tight s-fit">
             <div class="alert tone-orange" role="status"><svg><use href="#i-warn"/></svg><div>Storage at 80%.</div></div>
             <div class="alert tone-green" role="status"><svg><use href="#i-check"/></svg><div>Export finished.</div></div>
@@ -380,17 +380,17 @@
           <div class="s-show-name"><h2>Progress</h2></div>
           <div class="s-show-about"><p>A bar for known progress, a spinner for unknown duration, skeletons while content loads.</p><a class="s-chip" href="components/progress.html">Code and playground</a></div>
         </header>
-        <div class="s-cell" data-cursor="Progress">
+        <div class="s-cell">
           <div class="stack stack-tight s-fit">
             <div class="row"><span>Uploading files</span><span class="num" id="fill-out">36%</span></div>
             <progress class="progress" value="36" max="100" data-fill="fill-out" aria-label="Upload"></progress>
             <progress class="progress" max="100" aria-label="Loading"></progress>
           </div>
         </div>
-        <div class="s-cell" data-cursor="Spinner">
+        <div class="s-cell">
           <div class="cluster"><span class="spinner"></span><span class="meta">Loading</span></div>
         </div>
-        <div class="s-cell" data-cursor="Skeleton">
+        <div class="s-cell">
           <div class="stack stack-tight s-fit">
             <span class="skeleton" style="width: 72%"></span>
             <span class="skeleton" style="width: 100%"></span>
@@ -404,7 +404,7 @@
           <div class="s-show-name"><h2>Agent</h2></div>
           <div class="s-show-about"><p>A message thread with tool steps, and a 12px-radius composer with the send button inside.</p><a class="s-chip" href="components/agent.html">Code and playground</a></div>
         </header>
-        <div class="s-cell s-span-3" data-cursor="Ask something">
+        <div class="s-cell s-span-3">
           <div class="s-chat">
             <div class="thread" id="demo-thread">
               <div class="msg msg-user">Which files in Atlas changed this week?</div>
@@ -476,7 +476,7 @@
       <button class="btn btn-primary" commandfor="demo-dialog" command="close" autofocus>Close</button>
     </div>
   </dialog>
-  <script src="plinth.js?v=21"></script>
-  <script src="site.js?v=21"></script>
+  <script src="plinth.js?v=22"></script>
+  <script src="site.js?v=22"></script>
 </body>
 </html>
