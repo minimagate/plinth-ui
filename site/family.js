@@ -308,8 +308,21 @@
   editor.spellcheck = false
   editor.setAttribute("autocapitalize", "off")
   editor.setAttribute("aria-label", "HTML")
+  const mirror = document.createElement("pre")
+  mirror.className = "code s-editor-mirror"
+  mirror.setAttribute("aria-hidden", "true")
+  const editorBody = document.createElement("div")
+  editorBody.className = "s-editor-body"
+  editorBody.append(mirror, editor)
+  const paint = () => {
+    mirror.innerHTML = tintHtml(editor.value) + "\n"
+  }
+  editor.addEventListener("scroll", () => {
+    mirror.scrollTop = editor.scrollTop
+    mirror.scrollLeft = editor.scrollLeft
+  })
   editorHead.append(copyButton(() => editor.value))
-  editorWrap.append(editorHead, editor)
+  editorWrap.append(editorHead, editorBody)
   bench.append(tools, stage, editorWrap)
   play.append(bench)
   main.append(play)
@@ -320,6 +333,7 @@
     window.Plinth?.refresh(root)
   }
   const render = () => {
+    paint()
     stage.innerHTML = editor.value.replace(/\b(id|popovertarget|commandfor|aria-controls|aria-labelledby)="([^"]+)"/g, '$1="$2-try"')
     settle(stage)
     if (family.examples[current].focus) stage.querySelector("input, textarea, select")?.focus({ preventScroll: true })
